@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite-900: #18181b;
+  --font-sans: "Poppins", sans-serif;
+  --font-logo: "Syne", sans-serif;
+}
+
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+@property --orbit-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes orbit-cw {
+  from {
+    --orbit-angle: 0deg;
+  }
+  to {
+    --orbit-angle: 360deg;
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    --orbit-angle: 0deg;
+  }
+  to {
+    --orbit-angle: -360deg;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+.orbit-stage {
+  --r-inner: 92px;
+  --r-outer: 156px;
+}
+
+@media (min-width: 768px) {
+  .orbit-stage {
+    --r-inner: 132px;
+    --r-outer: 222px;
+  }
+}
+
+.orbit-item {
+  --total-angle: calc(var(--start-angle, 0deg) + var(--orbit-angle));
+  transform: translate(-50%, -50%) rotate(var(--total-angle))
+    translateX(var(--orbit-radius)) rotate(calc(var(--total-angle) * -1));
+  will-change: transform;
+  contain: layout style;
+}
+
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: 500px;
+}
+
+.animate-orbit-inner {
+  animation: orbit-ccw 18s linear infinite;
+}
+
+.animate-orbit-outer {
+  animation: orbit-cw 28s linear infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}

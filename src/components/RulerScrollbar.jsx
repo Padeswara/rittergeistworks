@@ -1,0 +1,196 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
+const PAD_Y = 16
+const HIDE_DELAY_MS = 800
+
+export default function RulerScrollbar() {
+  const trackRef = useRef(null)
+  const indicatorRef = useRef(null)
+  const badgeTextRef = useRef(null)
+  const isDraggingRef = useRef(false)
+  const hideTimerRef = useRef(null)
+  const rafRef = useRef(null)
+
+  const [trackHeight, setTrackHeight] = useState(0)
+  const [maxScroll, setMaxScroll] = useState(0)
+  const [isVisible, setIsVisible] = useState(false)
+
+  // Direct DOM update: ZERO React re-render during scroll
+  const updateIndicatorDOM = useCallback(() => {
+    if (!indicatorRef.current || !badgeTextRef.current || !trackRef.current) return
+    const currentScroll = window.scrollY
+    const usable = Math.max(1, trackRef.current.clientHeight - PAD_Y * 2)
+    const docMax = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight,
+    )
+    const progress = Math.min(1, Math.max(0, currentScroll / docMax))
+    const indicatorTop = PAD_Y + progress * usable
+
+    indicatorRef.current.style.transform = `translate3d(0, ${indicatorTop}px, 0)`
+    badgeTextRef.current.textContent = `${Math.round(currentScroll)}px`
+  }, [])
+
+  const scheduleHide = useCallback(() => {
+    if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
+    hideTimerRef.current = setTimeout(() => {
+      if (!isDraggingRef.current) {
+        setIsVisible(false)
+      }
+    }, HIDE_DELAY_MS)
+  }, [])
+
+  const updateMetrics = useCallback(() => {
+    const docMax = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    )
+    setMaxScroll(docMax)
+    if (trackRef.current) {
+      setTrackHeight(trackRef.current.clientHeight)
+    }
+    updateIndicatorDOM()
+  }, [updateIndicatorDOM])
+
+  useEffect(() => {
+    updateMetrics()
+
+    const onScroll = () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+      rafRef.current = requestAnimationFrame(updateIndicatorDOM)
+
+      setIsVisible((prev) => (prev ? prev : true))
+      scheduleHide()
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', updateMetrics)
+
+    const observer = new ResizeObserver(updateMetrics)
+    observer.observe(document.documentElement)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', updateMetrics)
+      observer.disconnect()
+      if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
+      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    }
+  }, [updateMetrics, scheduleHide, updateIndicatorDOM])
+
+  const scrollToClientY = useCallback(
+    (clientY) => {
+      if (!trackRef.current || maxScroll <= 0) return
+      const rect = trackRef.current.getBoundingClientRect()
+      const usable = Math.max(1, rect.height - PAD_Y * 2)
+      const ratio = Math.min(
+        1,
+        Math.max(0, (clientY - rect.top - PAD_Y) / usable),
+      )
+      const target = ratio * maxScroll
+      if (window.__lenis) {
+        window.__lenis.scrollTo(target, { immediate: true })
+      } else {
+        window.scrollTo({ top: target, behavior: 'auto' })
+      }
+    },
+    [maxScroll],
+  )
+
+  useEffect(() => {
+    const onPointerMove = (e) => {
+      if (!isDraggingRef.current) return
+      scrollToClientY(e.clientY)
+    }
+    const onPointerUp = () => {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false
+        scheduleHide()
+      }
+    }
+
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerup', onPointerUp)
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerup', onPointerUp)
+    }
+  }, [scrollToClientY, scheduleHide])
+
+  const usableHeight = Math.max(0, trackHeight - PAD_Y * 2)
+
+  // Memoize static ticks - only recalculates when track height resizes
+  const ticks = useMemo(() => {
+    if (usableHeight <= 0) return []
+    const tickStep = 10
+    const tickCount = Math.floor(usableHeight / tickStep)
+    const list = []
+    for (let i = 0; i <= tickCount; i += 1) {
+      const val = i * tickStep
+      const top = PAD_Y + val
+      const isMajor = val % 100 === 0
+      const isMedium = !isMajor && val % 50 === 0
+      list.push({ val, top, isMajor, isMedium })
+    }
+    return list
+  }, [usableHeight])
+
+  return (
+    <aside
+      aria-label="Ruler scrollbar"
+      className="fixed top-[73px] right-0 bottom-0 z-40 hidden w-12 select-none md:block"
+    >
+      <div
+        ref={trackRef}
+        onPointerDown={(e) => {
+          isDraggingRef.current = true
+          if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
+          setIsVisible(true)
+          scrollToClientY(e.clientY)
+        }}
+        className="relative h-full w-full cursor-ns-resize border-l border-white/[0.06] bg-graphite-900/60 backdrop-blur-xs"
+      >
+        {/* Ruler tick marks (memoized) */}
+        {ticks.map(({ val, top, isMajor, isMedium }) => (
+          <div
+            key={val}
+            style={{ top: `${top}px` }}
+            className="pointer-events-none absolute right-0 flex -translate-y-1/2 items-center"
+          >
+            {isMajor && val > 0 && val < usableHeight - 16 && (
+              <span className="mr-1.5 font-mono text-[9px] leading-none text-zinc-500">
+                {val}
+              </span>
+            )}
+            <span
+              className={`block h-px ${
+                isMajor
+                  ? 'w-3.5 bg-white/35'
+                  : isMedium
+                    ? 'w-2.5 bg-white/20'
+                    : 'w-1.5 bg-white/10'
+              }`}
+            />
+          </div>
+        ))}
+
+        {/* Active scroller needle + live px badge (Direct DOM transform) */}
+        <div
+          ref={indicatorRef}
+          style={{ transform: `translate3d(0, ${PAD_Y}px, 0)` }}
+          className={`pointer-events-none absolute top-0 right-0 flex items-center will-change-transform transition-opacity duration-300 ease-out ${
+            isVisible ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <span
+            ref={badgeTextRef}
+            className="mr-1.5 -translate-y-1/2 rounded bg-white px-1.5 py-0.5 font-mono text-[9px] font-semibold leading-none whitespace-nowrap text-graphite-900 shadow-sm"
+          >
+            0px
+          </span>
+          <span className="block h-[2px] w-4 -translate-y-1/2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
+        </div>
+      </div>
+    </aside>
+  )
+}
