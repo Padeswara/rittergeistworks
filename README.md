@@ -121,7 +121,6 @@ rittergeistworks/
 
 - **GitHub**: [@Padeswara](https://github.com/Padeswara)
 - **Discord**: [Join the Community](https://discord.gg/nx7KrkSXB4)
-- **Website**: [rittergeistworks.vercel.app](https://rittergeistworks.vercel.app)
 
 ---
 
