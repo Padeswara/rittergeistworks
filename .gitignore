@@ -16,9 +16,6 @@ coverage
 # Deployment platforms
 .vercel
 
-# Unused local project captures
-public/projects/
-
 # Logs
 logs
 *.log

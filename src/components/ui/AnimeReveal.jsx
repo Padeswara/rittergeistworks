@@ -40,7 +40,7 @@ export function AnimeReveal({ children, delay = 0, className = '' }) {
 export function SectionTag({ index, title }) {
   return (
     <div className="inline-flex items-center gap-2.5 text-xs">
-      <span className="rounded border border-crimson-900/40 bg-crimson-500 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-graphite-900 shadow-[2px_2px_0_#2f4a63]">
+      <span className="rounded border border-crimson-900/40 bg-crimson-500 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-crimson-900 shadow-[2px_2px_0_#0e2c40]">
         {index}
       </span>
       <span className="font-semibold tracking-widest text-crimson-900/80 uppercase">

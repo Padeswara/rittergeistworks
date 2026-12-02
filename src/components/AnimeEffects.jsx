@@ -6,7 +6,9 @@ export default function AnimeEffects() {
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.innerWidth < 768
     ) {
       return
     }
@@ -21,8 +23,9 @@ export default function AnimeEffects() {
     let dpr = Math.min(window.devicePixelRatio || 1, 1.5)
 
     const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
+      const rect = canvas.getBoundingClientRect()
+      width = rect.width || window.innerWidth
+      height = rect.height || window.innerHeight
       dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
@@ -47,7 +50,7 @@ export default function AnimeEffects() {
       ctx.rotate(rot)
       ctx.globalAlpha = Math.max(0, alpha)
       ctx.fillStyle = color
-      ctx.strokeStyle = '#131b2b'
+      ctx.strokeStyle = '#071b2b'
       ctx.lineWidth = 1.8
       ctx.beginPath()
       for (let i = 0; i < 4; i += 1) {
@@ -132,13 +135,13 @@ export default function AnimeEffects() {
       ctx.lineJoin = 'round'
       ctx.lineCap = 'round'
 
-      // 1. Cheap layered teal rim halo + crisp #131B2B navy ink outline
+      // 1. Cheap layered teal rim halo + crisp #071B2B navy ink outline
       ctx.lineWidth = 8 / scale
-      ctx.strokeStyle = 'rgba(91, 145, 163, 0.38)'
+      ctx.strokeStyle = 'rgba(22, 125, 141, 0.38)'
       ctx.stroke(path)
 
       ctx.lineWidth = 5.2 / scale
-      ctx.strokeStyle = '#131b2b'
+      ctx.strokeStyle = '#071b2b'
       ctx.stroke(path)
 
       // 2. Fill whole cloud with the shadow tone first
@@ -223,23 +226,23 @@ export default function AnimeEffects() {
         // Early impact-frame bright fill (first 40% of animation)
         if (b.progress < 0.42) {
           ctx.globalAlpha = (1 - b.progress / 0.42) * 0.85
-          ctx.fillStyle = b.progress < 0.14 ? '#cfeae0' : '#5b91a3'
+          ctx.fillStyle = b.progress < 0.14 ? '#eeeeee' : '#b9e4e8'
           ctx.fill()
         }
 
-        // Bold #5B91A3 jagged outline with #2F4A63 glow halo
+        // Bold #B9E4E8 jagged outline with #167D8D glow halo
         ctx.globalAlpha = alpha * 0.4
-        ctx.strokeStyle = '#2f4a63'
+        ctx.strokeStyle = '#167d8d'
         ctx.lineWidth = Math.max(2.4, 7.5 * (1 - b.progress))
         ctx.stroke()
 
         ctx.globalAlpha = alpha
-        ctx.strokeStyle = b.progress < 0.25 ? '#cfeae0' : '#5b91a3'
+        ctx.strokeStyle = b.progress < 0.25 ? '#eeeeee' : '#b9e4e8'
         ctx.lineWidth = Math.max(1.2, 3.8 * (1 - b.progress))
         ctx.stroke()
 
-        // Secondary outer #CFEAE0 shockwave ring
-        ctx.strokeStyle = '#cfeae0'
+        // Secondary outer #EEEEEE shockwave ring
+        ctx.strokeStyle = '#eeeeee'
         ctx.lineWidth = Math.max(0.8, 1.8 * (1 - b.progress))
         ctx.beginPath()
         ctx.arc(0, 0, outerR * 1.12, 0, Math.PI * 2)
@@ -265,7 +268,7 @@ export default function AnimeEffects() {
         ctx.save()
         ctx.lineCap = 'round'
         ctx.globalAlpha = alpha * 0.35
-        ctx.strokeStyle = '#2f4a63'
+        ctx.strokeStyle = '#167d8d'
         ctx.lineWidth = Math.max(2, a.width * 2 * (1 - a.progress))
         ctx.beginPath()
         ctx.arc(a.x, a.y, r, startA, endA)
@@ -311,9 +314,9 @@ export default function AnimeEffects() {
         ctx.rotate(s.angle)
         ctx.globalAlpha = alpha
 
-        // Soft #2F4A63 outer halo
+        // Soft #167D8D outer halo
         ctx.globalAlpha = alpha * 0.4
-        ctx.fillStyle = '#2f4a63'
+        ctx.fillStyle = '#167d8d'
         ctx.beginPath()
         ctx.moveTo(-len * 1.08, 0)
         ctx.lineTo(0, -thick * 1.8)
@@ -322,9 +325,9 @@ export default function AnimeEffects() {
         ctx.closePath()
         ctx.fill()
 
-        // Outer #5B91A3 blade diamond
+        // Outer #B9E4E8 blade diamond
         ctx.globalAlpha = alpha
-        ctx.fillStyle = '#5b91a3'
+        ctx.fillStyle = '#b9e4e8'
         ctx.beginPath()
         ctx.moveTo(-len, 0)
         ctx.lineTo(0, -thick)
@@ -333,8 +336,8 @@ export default function AnimeEffects() {
         ctx.closePath()
         ctx.fill()
 
-        // Razor #CFEAE0 inner core
-        ctx.fillStyle = '#cfeae0'
+        // Razor #EEEEEE inner core
+        ctx.fillStyle = '#eeeeee'
         ctx.beginPath()
         ctx.moveTo(-len * 0.85, 0)
         ctx.lineTo(0, -thick * 0.42)
@@ -391,7 +394,7 @@ export default function AnimeEffects() {
         ctx.rotate(sh.rot)
         ctx.globalAlpha = Math.min(1, sh.life * 1.6)
         ctx.fillStyle = sh.color
-        ctx.strokeStyle = '#2f4a63'
+        ctx.strokeStyle = '#071b2b'
         ctx.lineWidth = 1.6
         ctx.beginPath()
         ctx.moveTo(0, -sh.size)
@@ -463,23 +466,16 @@ export default function AnimeEffects() {
       }
     }
 
-    const sparkPalette = ['#cfeae0', '#5b91a3', '#2f4a63', '#cfeae0']
+    const sparkPalette = ['#eeeeee', '#b9e4e8', '#167d8d', '#eeeeee']
     let nextBurstId = 1
 
-    const onPointerDown = (e) => {
+    const spawnBurst = (x, y, isInteractive) => {
       // Allow at most 2 concurrent click cloud animations; ignore new clicks until one finishes
       const activeBursts = new Set(clouds.map((c) => c.burstId))
       if (activeBursts.size >= 2) return
 
       const burstId = nextBurstId
       nextBurstId += 1
-
-      const x = e.clientX
-      const y = e.clientY
-      const isInteractive = Boolean(
-        e.target &&
-          e.target.closest('button, a, [role="button"], input[type="submit"]'),
-      )
 
       // 1. Filled Jagged Sakuga Impact Explosion
       const pts = isInteractive ? 13 : 10
@@ -504,7 +500,7 @@ export default function AnimeEffects() {
           startAngle: Math.random() * Math.PI * 2,
           sweep: 1.4 + Math.random() * 1.2,
           width: isInteractive ? 5 : 3.5,
-          color: i === 0 ? '#5b91a3' : '#cfeae0',
+          color: i === 0 ? '#b9e4e8' : '#eeeeee',
           progress: 0,
         })
       }
@@ -547,9 +543,9 @@ export default function AnimeEffects() {
           flipX: Math.random() > 0.5 ? 1 : -1,
           shape: makeCloudShape(),
           life: 1,
-          baseFill: isCrimsonCloud ? '#5b91a3' : '#cfeae0',
-          shadeFill: isCrimsonCloud ? '#2f4a63' : '#8cb8b0',
-          creaseColor: isCrimsonCloud ? '#131b2b' : '#2f4a63',
+          baseFill: isCrimsonCloud ? '#b9e4e8' : '#eeeeee',
+          shadeFill: isCrimsonCloud ? '#167d8d' : '#b9e4e8',
+          creaseColor: isCrimsonCloud ? '#071b2b' : '#167d8d',
           highlight: '#ffffff',
         })
       }
@@ -602,11 +598,23 @@ export default function AnimeEffects() {
           rot: Math.random() * Math.PI,
           vRot: 0.08,
           life: 1,
-          color: i % 2 === 0 ? '#cfeae0' : '#5b91a3',
+          color: i % 2 === 0 ? '#eeeeee' : '#b9e4e8',
         })
       }
 
       startLoop()
+    }
+
+    const onPointerDown = (e) => {
+      if (e.pointerType === 'touch' || width < 768) return
+
+      const rect = canvas.getBoundingClientRect()
+      const x = e.clientX - rect.left
+      const y = e.clientY - rect.top
+      const isInteractive = Boolean(
+        e.target?.closest?.('button, a, [role="button"], input[type="submit"]'),
+      )
+      spawnBurst(x, y, isInteractive)
     }
 
     let lastScrollY = window.scrollY
@@ -639,7 +647,7 @@ export default function AnimeEffects() {
           width: Math.random() > 0.7 ? 2.4 : 1.3,
           maxAlpha: 0.25 + Math.random() * 0.3,
           life: 1,
-          color: Math.random() > 0.65 ? '#cfeae0' : Math.random() > 0.3 ? '#5b91a3' : '#2f4a63',
+          color: Math.random() > 0.65 ? '#eeeeee' : Math.random() > 0.3 ? '#b9e4e8' : '#167d8d',
         })
       }
 
@@ -660,11 +668,11 @@ export default function AnimeEffects() {
 
   return (
     <>
-      {/* Zero-idle-CPU canvas for bold custom Sakuga VFX */}
+      {/* Desktop-only zero-idle-CPU canvas for custom Sakuga VFX */}
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60]"
+        className="pointer-events-none fixed inset-0 z-[60] hidden h-full w-full md:block"
       />
 
       {/* Editorial Japanese Tech-Anime Left Margin HUD Watermark (Desktop XL+) */}

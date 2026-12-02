@@ -80,7 +80,7 @@ export default function RulerScrollbar() {
   }, [updateMetrics, scheduleHide, updateIndicatorDOM])
 
   const scrollToClientY = useCallback(
-    (clientY) => {
+    (clientY, immediate = false) => {
       if (!trackRef.current || maxScroll <= 0) return
       const rect = trackRef.current.getBoundingClientRect()
       const usable = Math.max(1, rect.height - PAD_Y * 2)
@@ -90,9 +90,12 @@ export default function RulerScrollbar() {
       )
       const target = ratio * maxScroll
       if (window.__lenis) {
-        window.__lenis.scrollTo(target, { immediate: true })
+        window.__lenis.scrollTo(
+          target,
+          immediate ? { immediate: true } : { duration: 1.0 },
+        )
       } else {
-        window.scrollTo({ top: target, behavior: 'auto' })
+        window.scrollTo({ top: target, behavior: immediate ? 'auto' : 'smooth' })
       }
     },
     [maxScroll],
@@ -101,7 +104,7 @@ export default function RulerScrollbar() {
   useEffect(() => {
     const onPointerMove = (e) => {
       if (!isDraggingRef.current) return
-      scrollToClientY(e.clientY)
+      scrollToClientY(e.clientY, true)
     }
     const onPointerUp = () => {
       if (isDraggingRef.current) {
@@ -147,7 +150,7 @@ export default function RulerScrollbar() {
           isDraggingRef.current = true
           if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
           setIsVisible(true)
-          scrollToClientY(e.clientY)
+          scrollToClientY(e.clientY, false)
         }}
         className="relative h-full w-full cursor-ns-resize border-l border-crimson-900/25 bg-graphite-900/90"
       >
@@ -185,7 +188,7 @@ export default function RulerScrollbar() {
         >
           <span
             ref={badgeTextRef}
-            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-900 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-graphite-900 shadow-[2px_2px_0_#131b2b]"
+            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-900 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-crimson-900 shadow-[2px_2px_0_#071b2b]"
           >
             0px
           </span>

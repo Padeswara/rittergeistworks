@@ -36,7 +36,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-crimson-900 shadow-[3px_3px_0_#5b91a3] transition-all duration-200 hover:-translate-y-0.5 hover:bg-crimson-500 hover:text-graphite-900"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-[#EEEEEE] shadow-[3px_3px_0_#167d8d] transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-900 hover:bg-crimson-500/25"
             >
               <SiGithub className="h-5 w-5" />
             </a>
@@ -46,7 +46,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label="Discord"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-crimson-900 shadow-[3px_3px_0_#5b91a3] transition-all duration-200 hover:-translate-y-0.5 hover:bg-crimson-500 hover:text-graphite-900"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-[#5865F2] shadow-[3px_3px_0_#167d8d] transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-900 hover:bg-crimson-500/25"
             >
               <SiDiscord className="h-5 w-5" />
             </a>
@@ -56,7 +56,7 @@ export default function Contact() {
         <AnimeReveal delay={120} className="lg:col-span-7">
           <form
             onSubmit={handleSubmit}
-            className="relative space-y-4 rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-6 shadow-[6px_6px_0_#5b91a3] md:p-8"
+            className="relative space-y-4 rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-6 shadow-[6px_6px_0_#167d8d] md:p-8"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -106,7 +106,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="btn-anime cursor-pointer rounded-xl border-2 border-crimson-900 bg-crimson-900 px-6 py-2.5 text-sm font-semibold text-graphite-900 shadow-[3px_3px_0_#5b91a3] hover:bg-crimson-500 hover:text-graphite-900"
+              className="btn-anime cursor-pointer rounded-xl border-2 border-crimson-900 bg-crimson-900 px-6 py-2.5 text-sm font-semibold text-graphite-900 shadow-[3px_3px_0_#167d8d] hover:bg-crimson-500 hover:text-crimson-900"
             >
               Send Message
             </button>
@@ -118,7 +118,7 @@ export default function Contact() {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border-2 border-crimson-900 bg-silver-200 px-4 py-3 text-sm font-bold text-crimson-900 shadow-[4px_4px_0_#5b91a3] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border-2 border-crimson-900 bg-silver-200 px-4 py-3 text-sm font-bold text-crimson-900 shadow-[4px_4px_0_#167d8d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           toastOpen
             ? 'translate-y-0 scale-100 opacity-100'
             : 'pointer-events-none translate-y-4 scale-90 opacity-0'
