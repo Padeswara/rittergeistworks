@@ -53,7 +53,7 @@ export default function RulerScrollbar() {
   }, [updateIndicatorDOM])
 
   useEffect(() => {
-    updateMetrics()
+    const initRaf = requestAnimationFrame(updateMetrics)
 
     const onScroll = () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
@@ -70,6 +70,7 @@ export default function RulerScrollbar() {
     observer.observe(document.documentElement)
 
     return () => {
+      cancelAnimationFrame(initRaf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', updateMetrics)
       observer.disconnect()
@@ -148,7 +149,7 @@ export default function RulerScrollbar() {
           setIsVisible(true)
           scrollToClientY(e.clientY)
         }}
-        className="relative h-full w-full cursor-ns-resize border-l border-white/[0.06] bg-graphite-900/60 backdrop-blur-xs"
+        className="relative h-full w-full cursor-ns-resize border-l border-crimson-900/25 bg-graphite-900/90"
       >
         {/* Ruler tick marks (memoized) */}
         {ticks.map(({ val, top, isMajor, isMedium }) => (
@@ -158,17 +159,17 @@ export default function RulerScrollbar() {
             className="pointer-events-none absolute right-0 flex -translate-y-1/2 items-center"
           >
             {isMajor && val > 0 && val < usableHeight - 16 && (
-              <span className="mr-1.5 font-mono text-[9px] leading-none text-zinc-500">
+              <span className="mr-1.5 font-mono text-[9px] font-semibold leading-none text-crimson-900/70">
                 {val}
               </span>
             )}
             <span
               className={`block h-px ${
                 isMajor
-                  ? 'w-3.5 bg-white/35'
+                  ? 'w-3.5 bg-crimson-900/70'
                   : isMedium
-                    ? 'w-2.5 bg-white/20'
-                    : 'w-1.5 bg-white/10'
+                    ? 'w-2.5 bg-crimson-900/45'
+                    : 'w-1.5 bg-crimson-900/20'
               }`}
             />
           </div>
@@ -184,11 +185,11 @@ export default function RulerScrollbar() {
         >
           <span
             ref={badgeTextRef}
-            className="mr-1.5 -translate-y-1/2 rounded bg-white px-1.5 py-0.5 font-mono text-[9px] font-semibold leading-none whitespace-nowrap text-graphite-900 shadow-sm"
+            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-900 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-graphite-900 shadow-[2px_2px_0_#131b2b]"
           >
             0px
           </span>
-          <span className="block h-[2px] w-4 -translate-y-1/2 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
+          <span className="block h-[2px] w-4 -translate-y-1/2 bg-crimson-900" />
         </div>
       </div>
     </aside>

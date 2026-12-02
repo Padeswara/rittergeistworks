@@ -24,7 +24,7 @@ export default function ProjectDetailPage() {
       {/* Back Button */}
       <Link
         to="/#work"
-        className="group inline-flex items-center gap-2 text-sm text-zinc-400 transition-colors hover:text-white"
+        className="group inline-flex items-center gap-2 text-sm font-semibold text-crimson-900/75 transition-colors hover:text-crimson-900"
       >
         <LuArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
         Back to Projects
@@ -33,16 +33,16 @@ export default function ProjectDetailPage() {
       {/* Header */}
       <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
+          <p className="text-xs font-bold tracking-widest text-crimson-900/65 uppercase">
             {project.category} &bull; {project.year}
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white md:text-5xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-crimson-900 md:text-5xl">
             {project.title}
           </h1>
         </div>
 
         {/* External Links */}
-        {(project.githubUrl || project.vercelUrl) ? (
+        {project.githubUrl || project.vercelUrl ? (
           <div className="flex flex-wrap items-center gap-3">
             <GithubButton
               href={project.githubUrl}
@@ -56,7 +56,7 @@ export default function ProjectDetailPage() {
             />
           </div>
         ) : (
-          <span className="rounded-lg border border-white/10 bg-white/[0.02] px-3.5 py-1.5 text-xs text-zinc-500">
+          <span className="rounded-lg border-2 border-crimson-900/30 bg-silver-200 px-3.5 py-1.5 text-xs font-semibold text-crimson-900/70">
             Links coming soon
           </span>
         )}
@@ -71,8 +71,8 @@ export default function ProjectDetailPage() {
         </div>
       )}
 
-      {/* Large Capture / Grey Placeholder */}
-      <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-zinc-800 shadow-2xl">
+      {/* Large Capture / Palette Placeholder */}
+      <div className="mt-10 overflow-hidden rounded-2xl border-2 border-crimson-500/60 bg-silver-200 shadow-[6px_6px_0_#5b91a3]">
         {!imgError && project.image ? (
           <img
             src={project.image}
@@ -81,51 +81,55 @@ export default function ProjectDetailPage() {
             className="aspect-[16/10] w-full object-cover object-top"
           />
         ) : (
-          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center bg-zinc-800/90 p-8 text-center">
-            <div className="mb-3 h-14 w-14 rounded-2xl bg-zinc-700/60" />
-            <span className="text-base font-medium text-zinc-400">
+          <div className="bg-halftone flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
+            <div className="mb-3 h-14 w-14 rounded-2xl border-2 border-crimson-900 bg-crimson-500 shadow-[3px_3px_0_#131b2b]" />
+            <span className="text-base font-bold text-crimson-900">
               {project.title}
             </span>
-            <span className="mt-1 text-xs text-zinc-500">
-              Grey Image Placeholder
+            <span className="mt-1 text-xs font-medium text-crimson-900/65">
+              Project Preview Placeholder
             </span>
           </div>
         )}
       </div>
 
       {/* Overview & Details */}
-      <div className="mt-14 grid gap-10 border-t border-white/10 pt-12 lg:grid-cols-12">
+      <div className="mt-14 grid gap-10 border-t border-crimson-900/25 pt-12 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-8">
-          <h2 className="text-xl font-semibold text-white">Project Overview</h2>
+          <h2 className="text-xl font-bold text-crimson-900">
+            Project Overview
+          </h2>
           {project.description.map((paragraph, idx) => (
             <p
               key={idx}
-              className="text-sm leading-relaxed text-zinc-400 md:text-base"
+              className="text-sm leading-relaxed text-crimson-900/80 md:text-base"
             >
               {paragraph}
             </p>
           ))}
         </div>
 
-        <aside className="space-y-6 rounded-2xl border border-white/10 bg-zinc-800/35 p-6 lg:col-span-4">
+        <aside className="space-y-6 rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-6 shadow-[5px_5px_0_#5b91a3] lg:col-span-4">
           <div>
-            <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
+            <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Client / Author
             </p>
-            <p className="mt-1 text-sm text-zinc-400">Lorem Ipsum Dolor</p>
+            <p className="mt-1 text-sm font-medium text-crimson-900">
+              Padeswara Bima (Rittergeist.)
+            </p>
           </div>
           <div>
-            <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
+            <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Tools &amp; Stack
             </p>
-            <p className="mt-1 text-sm text-zinc-300">
+            <p className="mt-1 text-sm font-medium text-crimson-900">
               {project.tools && project.tools.length > 0
                 ? project.tools.join(', ')
                 : '—'}
             </p>
           </div>
           <div>
-            <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
+            <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Live Deployment
             </p>
             {project.vercelUrl ? (
@@ -133,16 +137,16 @@ export default function ProjectDetailPage() {
                 href={project.vercelUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 block truncate text-sm text-white underline underline-offset-4 hover:text-zinc-300"
+                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline underline-offset-4 hover:text-crimson-500"
               >
                 {project.vercelUrl.replace('https://', '')}
               </a>
             ) : (
-              <p className="mt-1 text-sm text-zinc-500">—</p>
+              <p className="mt-1 text-sm text-crimson-900/50">—</p>
             )}
           </div>
           <div>
-            <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">
+            <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Source Code
             </p>
             {project.githubUrl ? (
@@ -150,34 +154,32 @@ export default function ProjectDetailPage() {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 block truncate text-sm text-white underline underline-offset-4 hover:text-zinc-300"
+                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline underline-offset-4 hover:text-crimson-500"
               >
                 {project.githubUrl.replace('https://', '')}
               </a>
             ) : (
-              <p className="mt-1 text-sm text-zinc-500">—</p>
+              <p className="mt-1 text-sm text-crimson-900/50">—</p>
             )}
           </div>
         </aside>
       </div>
 
       {/* Other Projects */}
-      <div className="mt-20 border-t border-white/10 pt-12">
-        <h2 className="text-xl font-semibold text-white">More Projects</h2>
+      <div className="mt-20 border-t border-crimson-900/25 pt-12">
+        <h2 className="text-xl font-bold text-crimson-900">More Projects</h2>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
           {otherProjects.map((other) => (
             <Link
               key={other.slug}
               to={`/projects/${other.slug}`}
-              className="group rounded-2xl border border-white/10 bg-zinc-800/35 p-5 transition hover:border-white/20 hover:bg-zinc-800/60 active:scale-[0.99]"
+              className="group rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-5 shadow-[4px_4px_0_#5b91a3] transition hover:-translate-y-0.5 hover:border-crimson-900 hover:shadow-[5px_5px_0_#cfeae0] active:scale-[0.99]"
             >
-              <div className="flex items-center justify-between text-xs text-zinc-500">
-                <span className="font-medium text-zinc-400">
-                  {other.category}
-                </span>
-                <span className="font-mono">{other.year}</span>
+              <div className="flex items-center justify-between text-xs text-crimson-900/65">
+                <span className="font-semibold">{other.category}</span>
+                <span className="font-mono font-semibold">{other.year}</span>
               </div>
-              <h3 className="mt-2 text-base font-semibold text-white group-hover:text-zinc-200">
+              <h3 className="mt-2 text-base font-bold text-crimson-900">
                 {other.title}
               </h3>
               {other.tools && other.tools.length > 0 && (

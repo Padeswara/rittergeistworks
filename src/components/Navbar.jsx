@@ -13,14 +13,14 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-graphite-900/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-crimson-900/25 bg-graphite-900/90 backdrop-blur-md">
       <nav className="flex w-full items-center justify-between px-6 py-4 md:px-10">
         {/* Left: Logo + Menu */}
         <div className="flex items-center gap-10">
           <Link
             to="/#home"
             aria-label="RG Home"
-            className="group inline-flex items-center font-logo text-2xl font-extrabold tracking-tight text-white"
+            className="group inline-flex items-center font-logo text-2xl font-extrabold tracking-tight text-crimson-900"
           >
             <span className="inline-block origin-right transition-transform duration-200 ease-out group-hover:scale-150">
               R
@@ -35,9 +35,10 @@ export default function Navbar() {
               <li key={link.label}>
                 <Link
                   to={link.to}
-                  className="text-sm font-normal text-zinc-400 transition-colors hover:text-white"
+                  className="group relative py-1 text-sm font-medium text-crimson-900/75 transition-colors hover:text-crimson-900"
                 >
                   {link.label}
+                  <span className="pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[2px] origin-left scale-x-0 bg-crimson-500 transition-transform duration-300 ease-out group-hover:scale-x-100" />
                 </Link>
               </li>
             ))}
@@ -51,7 +52,7 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="rounded-md p-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-md p-2 text-crimson-900/75 transition-colors hover:bg-silver-200 hover:text-crimson-900"
           >
             <SiGithub className="h-5 w-5" />
           </a>
@@ -61,14 +62,14 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             aria-label="Discord"
-            className="rounded-md p-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-md p-2 text-crimson-900/75 transition-colors hover:bg-silver-200 hover:text-crimson-900"
           >
             <SiDiscord className="h-5 w-5" />
           </a>
 
           <Link
             to="/#contact"
-            className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-graphite-900 transition-colors hover:bg-zinc-200"
+            className="btn-anime rounded-lg border border-crimson-900 bg-crimson-900 px-4 py-2 text-sm font-semibold text-graphite-900 hover:bg-crimson-500 hover:text-graphite-900"
           >
             Contact
           </Link>
@@ -80,7 +81,7 @@ export default function Navbar() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
-          className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white md:hidden"
+          className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg p-2 text-crimson-900 transition-colors hover:bg-silver-200 md:hidden"
         >
           <span className="sr-only">Toggle navigation</span>
           <LuMenu
@@ -104,12 +105,12 @@ export default function Navbar() {
       <div
         className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
           menuOpen
-            ? 'grid-rows-[1fr] border-t border-white/10 opacity-100'
+            ? 'grid-rows-[1fr] border-t border-crimson-900/20 opacity-100'
             : 'pointer-events-none grid-rows-[0fr] border-t border-transparent opacity-0'
         }`}
       >
         <div className="overflow-hidden">
-          <div className="space-y-3 px-6 py-4">
+          <div className="space-y-3 bg-silver-200/70 px-6 py-4">
             <ul className="space-y-1">
               {navLinks.map((link, idx) => (
                 <li
@@ -126,7 +127,7 @@ export default function Navbar() {
                   <Link
                     to={link.to}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-lg px-3 py-2 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white active:bg-white/10"
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-crimson-900/80 transition-colors hover:bg-silver-200 hover:text-crimson-900"
                   >
                     {link.label}
                   </Link>
@@ -135,7 +136,7 @@ export default function Navbar() {
             </ul>
 
             <div
-              className={`flex items-center justify-between border-t border-white/10 pt-3 transition-all duration-300 ease-out ${
+              className={`flex items-center justify-between border-t border-crimson-900/20 pt-3 transition-all duration-300 ease-out ${
                 menuOpen
                   ? 'translate-y-0 opacity-100'
                   : '-translate-y-2 opacity-0'
@@ -152,7 +153,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+                  className="rounded-xl border border-crimson-900/25 bg-graphite-900/60 p-2 text-crimson-900 transition-colors hover:bg-crimson-500"
                 >
                   <SiGithub className="h-5 w-5" />
                 </a>
@@ -161,7 +162,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Discord"
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-zinc-400 transition-colors hover:border-white/20 hover:text-white"
+                  className="rounded-xl border border-crimson-900/25 bg-graphite-900/60 p-2 text-crimson-900 transition-colors hover:bg-crimson-500"
                 >
                   <SiDiscord className="h-5 w-5" />
                 </a>
@@ -169,7 +170,7 @@ export default function Navbar() {
               <Link
                 to="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg bg-white px-4 py-2 text-sm font-medium text-graphite-900 transition-colors hover:bg-zinc-200"
+                className="rounded-lg bg-crimson-900 px-4 py-2 text-sm font-semibold text-graphite-900 transition-colors hover:bg-crimson-500"
               >
                 Contact
               </Link>

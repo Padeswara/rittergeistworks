@@ -1,23 +1,33 @@
+import { useState } from 'react'
+import { LuCheck, LuX } from 'react-icons/lu'
 import { SiDiscord, SiGithub } from 'react-icons/si'
+import { AnimeReveal, SectionTag } from '../components/ui/AnimeReveal'
 
 export default function Contact() {
+  const [toastOpen, setToastOpen] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setToastOpen(true)
+    setTimeout(() => setToastOpen(false), 3200)
+  }
+
   return (
     <section
       id="contact"
-      className="w-full border-t border-white/10 px-6 py-24 md:px-10 md:py-32"
+      className="w-full border-t border-crimson-900/25 px-6 py-24 md:px-10 md:py-32"
     >
       <div className="grid w-full gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-5">
-          <p className="text-xs font-medium tracking-widest text-zinc-500 uppercase">
-            Get In Touch
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white md:text-4xl">
-            Lorem ipsum dolor sit amet.
+        <AnimeReveal className="lg:col-span-5">
+          <SectionTag index="03" title="Get In Touch" />
+
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-crimson-900 md:text-4xl">
+            Let&apos;s build something together.
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400 md:text-base">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad
-            minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat.
+          <p className="mt-4 text-sm leading-relaxed text-crimson-900/80 md:text-base">
+            Have a creative web project, interactive experience, or
+            collaboration in mind? Reach out via the form or connect directly on
+            GitHub and Discord.
           </p>
 
           <div className="mt-8 flex items-center gap-3">
@@ -26,7 +36,7 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-crimson-900 shadow-[3px_3px_0_#5b91a3] transition-all duration-200 hover:-translate-y-0.5 hover:bg-crimson-500 hover:text-graphite-900"
             >
               <SiGithub className="h-5 w-5" />
             </a>
@@ -36,70 +46,96 @@ export default function Contact() {
               target="_blank"
               rel="noreferrer"
               aria-label="Discord"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/60 bg-silver-200 text-crimson-900 shadow-[3px_3px_0_#5b91a3] transition-all duration-200 hover:-translate-y-0.5 hover:bg-crimson-500 hover:text-graphite-900"
             >
               <SiDiscord className="h-5 w-5" />
             </a>
           </div>
-        </div>
+        </AnimeReveal>
 
-        <form
-          onSubmit={(e) => e.preventDefault()}
-          className="space-y-4 rounded-2xl bg-zinc-800/40 p-6 md:p-8 lg:col-span-7"
-        >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="mb-1.5 block text-xs font-medium text-zinc-400"
-              >
-                Lorem Name
-              </label>
-              <input
-                id="contact-name"
-                type="text"
-                placeholder="Lorem ipsum"
-                className="w-full rounded-lg border border-white/10 bg-graphite-900 px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white/30"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="mb-1.5 block text-xs font-medium text-zinc-400"
-              >
-                Ipsum Email
-              </label>
-              <input
-                id="contact-email"
-                type="email"
-                placeholder="lorem@ipsum.com"
-                className="w-full rounded-lg border border-white/10 bg-graphite-900 px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white/30"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="contact-message"
-              className="mb-1.5 block text-xs font-medium text-zinc-400"
-            >
-              Dolor Message
-            </label>
-            <textarea
-              id="contact-message"
-              rows={4}
-              placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit..."
-              className="w-full resize-none rounded-lg border border-white/10 bg-graphite-900 px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition focus:border-white/30"
-            />
-          </div>
-
-          <button
-            type="submit"
-            className="cursor-pointer rounded-lg bg-white px-6 py-2.5 text-sm font-medium text-graphite-900 transition hover:bg-zinc-200"
+        <AnimeReveal delay={120} className="lg:col-span-7">
+          <form
+            onSubmit={handleSubmit}
+            className="relative space-y-4 rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-6 shadow-[6px_6px_0_#5b91a3] md:p-8"
           >
-            Send Message
-          </button>
-        </form>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="mb-1.5 block text-xs font-semibold text-crimson-900"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  placeholder="John Doe"
+                  className="w-full rounded-lg border-2 border-crimson-900/40 bg-graphite-900/50 px-4 py-2.5 text-sm font-medium text-crimson-900 placeholder-crimson-900/45 outline-none transition focus:border-crimson-900 focus:bg-graphite-900/80"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="mb-1.5 block text-xs font-semibold text-crimson-900"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  placeholder="you@example.com"
+                  className="w-full rounded-lg border-2 border-crimson-900/40 bg-graphite-900/50 px-4 py-2.5 text-sm font-medium text-crimson-900 placeholder-crimson-900/45 outline-none transition focus:border-crimson-900 focus:bg-graphite-900/80"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="mb-1.5 block text-xs font-semibold text-crimson-900"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                placeholder="Tell me about your project or idea..."
+                className="w-full resize-none rounded-lg border-2 border-crimson-900/40 bg-graphite-900/50 px-4 py-2.5 text-sm font-medium text-crimson-900 placeholder-crimson-900/45 outline-none transition focus:border-crimson-900 focus:bg-graphite-900/80"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn-anime cursor-pointer rounded-xl border-2 border-crimson-900 bg-crimson-900 px-6 py-2.5 text-sm font-semibold text-graphite-900 shadow-[3px_3px_0_#5b91a3] hover:bg-crimson-500 hover:text-graphite-900"
+            >
+              Send Message
+            </button>
+          </form>
+        </AnimeReveal>
+      </div>
+
+      {/* Custom Sakuga Cel-Shaded Toast Notification */}
+      <div
+        role="status"
+        aria-live="polite"
+        className={`fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-xl border-2 border-crimson-900 bg-silver-200 px-4 py-3 text-sm font-bold text-crimson-900 shadow-[4px_4px_0_#5b91a3] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          toastOpen
+            ? 'translate-y-0 scale-100 opacity-100'
+            : 'pointer-events-none translate-y-4 scale-90 opacity-0'
+        }`}
+      >
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-crimson-900 text-graphite-900">
+          <LuCheck className="h-4 w-4" />
+        </span>
+        <span className="italic">Message sent!</span>
+        <button
+          type="button"
+          onClick={() => setToastOpen(false)}
+          aria-label="Close notification"
+          className="ml-1 rounded p-1 text-crimson-900/70 transition hover:bg-crimson-500/40 hover:text-crimson-900"
+        >
+          <LuX className="h-4 w-4" />
+        </button>
       </div>
     </section>
   )

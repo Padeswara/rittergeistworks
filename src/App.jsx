@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import AnimeEffects from './components/AnimeEffects'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import RulerScrollbar from './components/RulerScrollbar'
@@ -12,14 +13,15 @@ function App() {
   return (
     <BrowserRouter>
       <SmoothScroll>
-        <div className="flex min-h-screen w-full flex-col bg-graphite-900 text-white">
+        <div className="flex min-h-screen w-full flex-col bg-graphite-900 text-crimson-900">
+          <AnimeEffects />
           <Navbar />
           <RulerScrollbar />
-          <main className="mx-auto w-full flex-1 md:max-w-[1280px] md:border-x md:border-white/10">
+          <main className="mx-auto w-full flex-1 md:max-w-[1280px] md:border-x md:border-crimson-900/25">
             <Suspense
               fallback={
                 <div className="flex min-h-[60vh] items-center justify-center">
-                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-crimson-900/25 border-t-crimson-900" />
                 </div>
               }
             >
