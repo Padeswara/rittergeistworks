@@ -57,9 +57,14 @@ export default function Education() {
             delay={idx * 70}
             className="h-full"
           >
-            <div className="flex h-full flex-col rounded-2xl border border-crimson-900/15 bg-silver-200 p-6 transition-colors duration-200 hover:border-crimson-500/70">
+            <div className="group anime-slash-sweep relative flex h-full flex-col overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-crimson-500/70">
+              {/* Corner Brackets on Hover */}
+              <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
+              <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
+              <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
+              <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-crimson-900/15 bg-graphite-900/75 text-crimson-500">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-crimson-900/15 bg-graphite-900/75 text-crimson-500">
                   <LuGraduationCap className="h-5 w-5" />
                 </span>
 
@@ -90,7 +95,7 @@ export default function Education() {
                 {edu.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-md border border-crimson-900/30 bg-graphite-900/75 px-2 py-0.5 text-[11px] font-semibold text-crimson-900"
+                    className="rounded-none border border-crimson-900/30 bg-graphite-900/75 px-2 py-0.5 text-[11px] font-semibold text-crimson-900"
                   >
                     {tag}
                   </span>

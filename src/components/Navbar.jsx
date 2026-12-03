@@ -182,7 +182,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub"
-                  className="rounded-xl border border-crimson-900/25 bg-graphite-900/60 p-2 text-crimson-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
+                  className="rounded-lg border border-crimson-900/25 bg-graphite-900/60 p-2 text-crimson-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
                 >
                   <SiGithub className="h-5 w-5" />
                 </a>

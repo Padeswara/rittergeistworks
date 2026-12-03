@@ -32,7 +32,15 @@ export default function AnimeEffects() {
     resize()
 
     const clouds = []
+    const sfxTexts = []
+    const speedLines = []
     let rafId = null
+
+    const startLoop = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
 
     const makeCloudShape = () => {
       const lobes = []
@@ -128,7 +136,64 @@ export default function AnimeEffects() {
         drawCelCloud(c)
       }
 
-      if (clouds.length > 0) {
+      // Comic / Anime SFX Tap Text (inspired by keshlo.vercel.app)
+      for (let i = sfxTexts.length - 1; i >= 0; i -= 1) {
+        const st = sfxTexts[i]
+        st.progress += 0.027
+        if (st.progress >= 1) {
+          sfxTexts.splice(i, 1)
+          continue
+        }
+        const p = st.progress
+        const scale =
+          p < 0.25
+            ? 0.35 + (p / 0.25) * 0.8
+            : p < 0.5
+              ? 1.15 - ((p - 0.25) / 0.25) * 0.12
+              : 1.03 - ((p - 0.5) / 0.5) * 0.18
+        const offsetY = -12 - p * 34
+        const alpha = p < 0.15 ? p / 0.15 : p > 0.65 ? 1 - (p - 0.65) / 0.35 : 1
+
+        ctx.save()
+        ctx.translate(st.x, st.y + offsetY)
+        ctx.rotate(st.rot)
+        ctx.scale(scale, scale)
+        ctx.globalAlpha = Math.max(0, alpha)
+        ctx.font = '900 italic 15px Poppins, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.lineJoin = 'round'
+        ctx.lineWidth = 4.5
+        ctx.strokeStyle = '#000000'
+        ctx.strokeText(st.word, 0, 0)
+        ctx.fillStyle = st.color
+        ctx.fillText(st.word, 0, 0)
+        ctx.restore()
+      }
+
+      // Tapered Manga Speed Lines on Scroll
+      for (let i = speedLines.length - 1; i >= 0; i -= 1) {
+        const sl = speedLines[i]
+        sl.y += sl.vy
+        sl.life -= 0.048
+        if (sl.life <= 0) {
+          speedLines.splice(i, 1)
+          continue
+        }
+        ctx.save()
+        ctx.globalAlpha = sl.life * sl.maxAlpha
+        ctx.fillStyle = sl.color
+        ctx.beginPath()
+        ctx.moveTo(sl.x, sl.y)
+        ctx.lineTo(sl.x + sl.width, sl.y + sl.len * 0.5)
+        ctx.lineTo(sl.x, sl.y + sl.len)
+        ctx.lineTo(sl.x - sl.width, sl.y + sl.len * 0.5)
+        ctx.closePath()
+        ctx.fill()
+        ctx.restore()
+      }
+
+      if (clouds.length > 0 || sfxTexts.length > 0 || speedLines.length > 0) {
         rafId = requestAnimationFrame(tick)
       } else {
         rafId = null
@@ -137,10 +202,6 @@ export default function AnimeEffects() {
 
     const onClick = (e) => {
       if (clouds.length > 0) return
-      const clickable = e.target?.closest?.(
-        'button, a, [role="button"], input[type="submit"]',
-      )
-      if (!clickable) return
 
       let rect = canvas.getBoundingClientRect()
       if (
@@ -154,11 +215,21 @@ export default function AnimeEffects() {
 
       let x = e.clientX - rect.left
       let y = e.clientY - rect.top
-      if (e.clientX === 0 && e.clientY === 0) {
-        const elRect = clickable.getBoundingClientRect()
+      if (e.clientX === 0 && e.clientY === 0 && e.target?.getBoundingClientRect) {
+        const elRect = e.target.getBoundingClientRect()
         x = elRect.left + elRect.width / 2 - rect.left
         y = elRect.top + elRect.height / 2 - rect.top
       }
+
+      const sfxWords = ['POP!', 'WUSH!', 'TAP!', 'FLASH!', 'POW!', 'SHING!']
+      sfxTexts.push({
+        x,
+        y,
+        word: sfxWords[Math.floor(Math.random() * sfxWords.length)],
+        rot: ((Math.random() * 16 - 8) * Math.PI) / 180,
+        color: Math.random() > 0.45 ? '#eeeeee' : '#cb2957',
+        progress: 0,
+      })
 
       const isMobile = width < 768
       for (let i = 0; i < 3; i += 1) {
@@ -180,17 +251,56 @@ export default function AnimeEffects() {
         })
       }
 
-      if (rafId === null) {
-        rafId = requestAnimationFrame(tick)
+      startLoop()
+    }
+
+    let lastScrollY = window.scrollY
+    const onScroll = () => {
+      const currentY = window.scrollY
+      const delta = currentY - lastScrollY
+      lastScrollY = currentY
+
+      const absDelta = Math.abs(delta)
+      if (absDelta < 12 || width < 768) return
+
+      const dir = delta > 0 ? -1 : 1
+      const spawnCount = Math.min(6, Math.floor(absDelta / 14))
+      const marginZone = Math.max(54, (width - 1280) / 2)
+      const isDark = document.documentElement.classList.contains('dark')
+      const inkColor = isDark ? '#eeeeee' : '#000000'
+
+      for (let i = 0; i < spawnCount; i += 1) {
+        const isLeft = Math.random() > 0.5
+        const x = isLeft
+          ? 8 + Math.random() * Math.min(marginZone, 110)
+          : width - 54 - Math.random() * Math.min(marginZone, 110)
+
+        speedLines.push({
+          x,
+          y:
+            dir < 0
+              ? height * (0.25 + Math.random() * 0.7)
+              : Math.random() * height * 0.7,
+          vy: dir * (18 + Math.random() * 16),
+          len: 75 + Math.random() * 125,
+          width: Math.random() > 0.7 ? 2.4 : 1.3,
+          maxAlpha: 0.25 + Math.random() * 0.3,
+          life: 1,
+          color: Math.random() > 0.5 ? inkColor : Math.random() > 0.25 ? '#cb2957' : '#dddddd',
+        })
       }
+
+      startLoop()
     }
 
     window.addEventListener('click', onClick, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', resize)
     window.visualViewport?.addEventListener('resize', resize)
 
     return () => {
       window.removeEventListener('click', onClick)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', resize)
       window.visualViewport?.removeEventListener('resize', resize)
       if (rafId !== null) cancelAnimationFrame(rafId)

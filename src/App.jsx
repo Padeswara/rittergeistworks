@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import AnimeEffects from './components/AnimeEffects'
+import CustomCursor from './components/CustomCursor'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import RulerScrollbar from './components/RulerScrollbar'
@@ -14,6 +15,7 @@ function App() {
     <BrowserRouter>
       <SmoothScroll>
         <div className="flex min-h-screen w-full flex-col bg-graphite-900 text-crimson-900">
+          <CustomCursor />
           <AnimeEffects />
           <Navbar />
           <RulerScrollbar />

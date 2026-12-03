@@ -18,7 +18,12 @@ export default function About() {
       <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: Profile Card with GitHub Avatar */}
         <AnimeReveal className="lg:col-span-5">
-          <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-crimson-900/15 bg-silver-200">
+          <div className="group anime-slash-sweep relative aspect-[4/5] w-full overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 transition-colors duration-200 hover:border-crimson-500/70">
+            {/* Corner Brackets on Hover */}
+            <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t-2 border-l-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
+            <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t-2 border-r-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
+            <span className="pointer-events-none absolute bottom-3 left-3 z-10 h-3 w-3 border-b-2 border-l-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
+            <span className="pointer-events-none absolute right-3 bottom-3 z-10 h-3 w-3 border-r-2 border-b-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
             {!avatarErr ? (
               <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center">
                 <img
@@ -26,7 +31,7 @@ export default function About() {
                   alt="Muhammad Padeswara Bimata Agung"
                   loading="lazy"
                   onError={() => setAvatarErr(true)}
-                  className="h-44 w-44 rounded-2xl border border-crimson-900/20 object-cover transition-transform duration-300 group-hover:scale-[1.03] md:h-52 md:w-52"
+                  className="h-44 w-44 rounded-none border border-crimson-900/20 object-cover transition-transform duration-300 group-hover:scale-[1.03] md:h-52 md:w-52"
                 />
                 <span className="mt-5 font-logo text-lg font-extrabold text-crimson-900">
                   Rittergeist.
@@ -78,7 +83,7 @@ export default function About() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-crimson-900/15 bg-silver-200 p-4"
+                className="rounded-none border border-crimson-900/15 bg-silver-200 p-4"
               >
                 <p className="font-logo text-2xl font-extrabold text-crimson-900 md:text-3xl">
                   {stat.value}

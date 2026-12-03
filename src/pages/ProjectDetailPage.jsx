@@ -59,7 +59,7 @@ export default function ProjectDetailPage() {
             />
           </div>
         ) : (
-          <span className="rounded-lg border-2 border-crimson-900/30 bg-silver-200 px-3.5 py-1.5 text-xs font-semibold text-crimson-900/70">
+          <span className="rounded-none border border-crimson-900/25 bg-silver-200 px-3.5 py-1.5 text-xs font-semibold text-crimson-900/70">
             Links coming soon
           </span>
         )}
@@ -75,7 +75,7 @@ export default function ProjectDetailPage() {
       )}
 
       {/* Large Capture / Placeholder */}
-      <div className="mt-10 overflow-hidden rounded-2xl border border-crimson-900/15 bg-silver-200">
+      <div className="mt-10 overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200">
         {!imgError && project.image ? (
           <img
             src={project.image}
@@ -85,7 +85,7 @@ export default function ProjectDetailPage() {
           />
         ) : (
           <div className="flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
-            <div className="mb-3 h-12 w-12 rounded-2xl bg-crimson-500" />
+            <div className="mb-3 h-12 w-12 rounded-none bg-crimson-500" />
             <span className="text-base font-bold text-crimson-900">
               {project.title}
             </span>
@@ -112,7 +112,7 @@ export default function ProjectDetailPage() {
           ))}
         </div>
 
-        <aside className="space-y-6 rounded-2xl border border-crimson-900/15 bg-silver-200 p-6 lg:col-span-4">
+        <aside className="space-y-6 rounded-none border border-crimson-900/15 bg-silver-200 p-6 lg:col-span-4">
           <div>
             <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Client
@@ -176,7 +176,7 @@ export default function ProjectDetailPage() {
             <Link
               key={other.slug}
               to={`/projects/${other.slug}`}
-              className="group rounded-2xl border border-crimson-900/15 bg-silver-200 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500/80 active:scale-[0.99]"
+              className="group rounded-none border border-crimson-900/15 bg-silver-200 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500/80 active:scale-[0.99]"
             >
               <div className="flex items-center justify-between text-xs text-crimson-900/65">
                 <span className="font-semibold">{other.category}</span>

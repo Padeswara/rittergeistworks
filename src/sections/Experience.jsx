@@ -60,14 +60,13 @@ const experiences = [
 
 function MobileExperienceCard({ item }) {
   return (
-    <div className="anime-slash-sweep relative overflow-hidden rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-6 shadow-[5px_5px_0_#cb2957]">
+    <div className="anime-slash-sweep relative overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-bold text-crimson-900">{item.role}</h3>
             {item.current && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-crimson-500 px-2 py-0.5 text-[10px] font-bold text-[#eeeeee]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#eeeeee]" />
+              <span className="inline-flex items-center gap-1 rounded-none bg-crimson-500 px-2 py-0.5 text-[10px] font-bold text-[#eeeeee]">
                 Current
               </span>
             )}
@@ -76,7 +75,7 @@ function MobileExperienceCard({ item }) {
             {item.company} &bull; {item.type}
           </p>
         </div>
-        <span className="rounded-md border border-crimson-900/25 bg-graphite-900/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-crimson-900">
+        <span className="rounded-none border border-crimson-900/25 bg-graphite-900/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-crimson-900">
           {item.period}
         </span>
       </div>
@@ -101,7 +100,7 @@ function MobileExperienceCard({ item }) {
         {item.skills.map((skill) => (
           <span
             key={skill}
-            className="rounded-md border border-crimson-900/30 bg-graphite-900/75 px-2 py-0.5 text-xs font-semibold text-crimson-900"
+            className="rounded-none border border-crimson-900/30 bg-graphite-900/75 px-2 py-0.5 text-xs font-semibold text-crimson-900"
           >
             {skill}
           </span>
@@ -322,7 +321,7 @@ export default function Experience() {
                 {activeItem.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-md border border-crimson-900/30 bg-silver-200 px-2.5 py-1 text-xs font-semibold text-crimson-900"
+                    className="rounded-none border border-crimson-900/30 bg-silver-200 px-2.5 py-1 text-xs font-semibold text-crimson-900"
                   >
                     {skill}
                   </span>
@@ -332,22 +331,36 @@ export default function Experience() {
 
             {/* Right Contributions Card */}
             <div className="lg:col-span-7">
-              <div
-                data-lenis-prevent
-                className="relative h-[340px] overflow-y-auto overscroll-contain rounded-2xl border border-crimson-900/15 bg-silver-200 p-8"
-              >
-                <p className="font-mono text-xs font-semibold tracking-wider text-crimson-500 uppercase">
-                  Key Contributions
-                </p>
-                <div className="mt-5 space-y-4">
-                  {activeItem.highlights.map((paragraph) => (
-                    <p
-                      key={paragraph}
-                      className="text-base leading-relaxed text-crimson-900/85"
+              <div className="group anime-slash-sweep relative rounded-none border border-crimson-900/20 bg-silver-200 shadow-[5px_5px_0_#cb2957] transition-colors duration-200 hover:border-crimson-500/70">
+                {/* Corner Brackets (always visible) */}
+                <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />
+                <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />
+                <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />
+                <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />
+
+                <div className="flex h-[340px] flex-col p-8">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-crimson-500 uppercase">
+                    Key Contributions
+                  </p>
+                  <div className="relative mt-5 min-h-0 flex-1">
+                    <div
+                      data-lenis-prevent
+                      className="custom-scrollbar max-h-[240px] space-y-4 overflow-y-auto overscroll-contain pr-2 pb-8"
                     >
-                      {paragraph}
-                    </p>
-                  ))}
+                      {activeItem.highlights.map((paragraph) => (
+                        <p
+                          key={paragraph}
+                          className="text-base leading-relaxed text-crimson-900/85"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 bottom-0 left-0 h-12 bg-gradient-to-t from-silver-200 via-silver-200/80 to-transparent"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

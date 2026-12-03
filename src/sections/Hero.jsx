@@ -132,13 +132,13 @@ export default function Hero() {
               }}
             />
 
-            {/* Center RG core */}
-            <div className="group relative z-10 flex h-20 w-20 cursor-pointer items-center justify-center rounded-2xl border-2 border-crimson-900 bg-crimson-900 shadow-[5px_5px_0_#cb2957] transition-transform duration-300 hover:scale-105 md:h-24 md:w-24">
-              <span className="inline-flex items-center font-logo text-2xl font-extrabold tracking-tight text-graphite-900 md:text-3xl">
+            {/* Center RG core matching Navbar logo */}
+            <div className="group relative z-10 flex cursor-pointer items-center justify-center">
+              <span className="inline-flex items-center font-logo text-3xl font-extrabold tracking-tight text-crimson-900 md:text-4xl">
                 <span className="inline-block origin-right transition-transform duration-200 ease-out group-hover:scale-150">
                   R
                 </span>
-                <span className="inline-block origin-left transition-transform duration-200 ease-out delay-100 group-hover:scale-150">
+                <span className="inline-block origin-left text-crimson-500 transition-transform duration-200 ease-out delay-100 group-hover:scale-150">
                   G
                 </span>
               </span>

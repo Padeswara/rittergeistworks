@@ -12,7 +12,7 @@ export function GithubButton({ href, size = 'sm', label }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`group/gh relative inline-flex items-center gap-2 rounded-xl border border-crimson-900/20 bg-silver-200 font-semibold text-crimson-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500 hover:bg-crimson-500 hover:text-[#eeeeee] active:scale-95 ${
+      className={`group/gh relative inline-flex items-center gap-2 rounded-lg border border-crimson-900/20 bg-silver-200 font-semibold text-crimson-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500 hover:bg-crimson-500 hover:text-[#eeeeee] active:scale-95 ${
         isMd ? 'px-4 py-2.5 text-sm' : 'px-3 py-1.5 text-xs'
       }`}
     >
@@ -42,7 +42,7 @@ export function VercelButton({ href, size = 'sm', label, isVercel = true }) {
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={`group/vc relative inline-flex items-center gap-2 rounded-xl border border-crimson-900 bg-crimson-900 font-semibold text-graphite-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500 hover:bg-crimson-500 hover:text-[#eeeeee] active:scale-95 ${
+      className={`group/vc relative inline-flex items-center gap-2 rounded-lg border border-crimson-900 bg-crimson-900 font-semibold text-graphite-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500 hover:bg-crimson-500 hover:text-[#eeeeee] active:scale-95 ${
         isMd ? 'px-5 py-2.5 text-sm' : 'px-3.5 py-1.5 text-xs'
       }`}
     >
