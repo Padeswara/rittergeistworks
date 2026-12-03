@@ -72,6 +72,54 @@ html::-webkit-scrollbar {
   }
 }
 
+@keyframes welcomeBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes welcomeSvgDraw {
+  0% {
+    stroke-dashoffset: 220;
+    fill-opacity: 0;
+  }
+  68% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
+@keyframes welcomeBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes welcomeSvgDraw {
+  0% {
+    stroke-dashoffset: 220;
+    fill-opacity: 0;
+  }
+  68% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+}
+
 .orbit-stage {
   --r-inner: 92px;
   --r-outer: 156px;

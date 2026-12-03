@@ -8,6 +8,7 @@ import { ToolBadge } from '../sections/Projects'
 export default function ProjectDetailPage() {
   const { slug } = useParams()
   const [imgError, setImgError] = useState(false)
+  const [imgLoaded, setImgLoaded] = useState(false)
 
   const projectIndex = projects.findIndex((p) => p.slug === slug)
   if (projectIndex === -1) {
@@ -15,6 +16,7 @@ export default function ProjectDetailPage() {
   }
 
   const project = projects[projectIndex]
+  const showImage = Boolean(project.image) && !imgError
   const liveHref = project.liveUrl || project.vercelUrl
   const isVercel = Boolean(project.vercelUrl)
   const otherProjects = projects
@@ -75,24 +77,32 @@ export default function ProjectDetailPage() {
       )}
 
       {/* Large Capture / Placeholder */}
-      <div className="mt-10 overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200">
-        {!imgError && project.image ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            onError={() => setImgError(true)}
-            className="aspect-[16/10] w-full object-cover object-top"
-          />
-        ) : (
-          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
+      <div
+        key={project.slug}
+        className="relative mt-10 aspect-[16/10] overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200"
+      >
+        {(!showImage || !imgLoaded) && (
+          <div className="absolute inset-0 flex h-full w-full flex-col items-center justify-center p-8 text-center">
             <div className="mb-3 h-12 w-12 rounded-none bg-crimson-500" />
             <span className="text-base font-bold text-crimson-900">
               {project.title}
             </span>
             <span className="mt-1 text-xs font-medium text-crimson-900/65">
-              Project Preview Placeholder
+              {showImage ? 'Loading Preview...' : 'Project Preview Placeholder'}
             </span>
           </div>
+        )}
+
+        {showImage && (
+          <img
+            src={project.image}
+            alt={project.title}
+            onLoad={() => setImgLoaded(true)}
+            onError={() => setImgError(true)}
+            className={`relative z-[1] h-full w-full object-cover object-top transition-opacity duration-500 ${
+              imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
         )}
       </div>
 

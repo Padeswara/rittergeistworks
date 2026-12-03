@@ -14,7 +14,9 @@ export function ToolBadge({ name }) {
 
 function ProjectCard({ project, index }) {
   const [imgError, setImgError] = useState(false)
+  const [imgLoaded, setImgLoaded] = useState(false)
   const indexStr = String(index + 1).padStart(2, '0')
+  const showImage = Boolean(project.image) && !imgError
 
   return (
     <AnimeReveal delay={(index % 3) * 60} className="h-full">
@@ -29,27 +31,51 @@ function ProjectCard({ project, index }) {
           <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
           <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
           <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
-          {!imgError && project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              loading="lazy"
-              onError={() => setImgError(true)}
-              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center p-5 text-center">
-              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-none bg-crimson-500 font-mono text-xs font-bold text-[#eeeeee]">
-                {indexStr}
-              </div>
-              <span className="text-sm font-semibold text-crimson-900">
-                {project.title}
-              </span>
-              <span className="mt-0.5 text-xs text-crimson-900/60">
-                Preview Placeholder
-              </span>
-            </div>
+
+          {/* Dark blurred thumbnail backdrop (when image exists) */}
+          {showImage && (
+            <>
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                onLoad={() => setImgLoaded(true)}
+                onError={() => setImgError(true)}
+                className={`absolute inset-0 h-full w-full scale-110 object-cover object-top blur-[5px] brightness-[0.38] transition-all duration-500 group-hover:scale-105 group-hover:blur-[3px] group-hover:brightness-[0.45] ${
+                  imgLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-0 bg-black/40 transition-opacity duration-500 ${
+                  imgLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            </>
           )}
+
+          {/* Unified Keshlo-style centered placeholder */}
+          <div className="relative z-[2] flex h-full w-full flex-col items-center justify-center p-5 text-center">
+            <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-none bg-crimson-500 font-mono text-xs font-bold text-[#eeeeee]">
+              {indexStr}
+            </div>
+            <span
+              className={`text-sm font-semibold ${
+                showImage && imgLoaded ? 'text-[#eeeeee]' : 'text-crimson-900'
+              }`}
+            >
+              {project.title}
+            </span>
+            <span
+              className={`mt-0.5 text-xs ${
+                showImage && imgLoaded
+                  ? 'text-[#eeeeee]/75'
+                  : 'text-crimson-900/60'
+              }`}
+            >
+              {project.category}
+            </span>
+          </div>
         </div>
 
         {/* Card Content */}

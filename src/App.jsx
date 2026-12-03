@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import Navbar from './components/Navbar'
 import RulerScrollbar from './components/RulerScrollbar'
 import SmoothScroll from './components/SmoothScroll'
+import WelcomeLoader from './components/WelcomeLoader'
 import LandingPage from './pages/LandingPage'
 
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'))
@@ -15,6 +16,7 @@ function App() {
     <BrowserRouter>
       <SmoothScroll>
         <div className="flex min-h-screen w-full flex-col bg-graphite-900 text-crimson-900">
+          <WelcomeLoader />
           <CustomCursor />
           <AnimeEffects />
           <Navbar />
