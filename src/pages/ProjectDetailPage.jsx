@@ -74,8 +74,8 @@ export default function ProjectDetailPage() {
         </div>
       )}
 
-      {/* Large Capture / Palette Placeholder */}
-      <div className="mt-10 overflow-hidden rounded-2xl border-2 border-crimson-500/70 bg-silver-200 shadow-[6px_6px_0_#cb2957]">
+      {/* Large Capture / Placeholder */}
+      <div className="mt-10 overflow-hidden rounded-2xl border border-crimson-900/15 bg-silver-200">
         {!imgError && project.image ? (
           <img
             src={project.image}
@@ -84,8 +84,8 @@ export default function ProjectDetailPage() {
             className="aspect-[16/10] w-full object-cover object-top"
           />
         ) : (
-          <div className="bg-halftone flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
-            <div className="mb-3 h-14 w-14 rounded-2xl border-2 border-crimson-900 bg-crimson-500 shadow-[3px_3px_0_#000000]" />
+          <div className="flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
+            <div className="mb-3 h-12 w-12 rounded-2xl bg-crimson-500" />
             <span className="text-base font-bold text-crimson-900">
               {project.title}
             </span>
@@ -112,7 +112,7 @@ export default function ProjectDetailPage() {
           ))}
         </div>
 
-        <aside className="space-y-6 rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-6 shadow-[5px_5px_0_#cb2957] lg:col-span-4">
+        <aside className="space-y-6 rounded-2xl border border-crimson-900/15 bg-silver-200 p-6 lg:col-span-4">
           <div>
             <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Client
@@ -176,7 +176,7 @@ export default function ProjectDetailPage() {
             <Link
               key={other.slug}
               to={`/projects/${other.slug}`}
-              className="group rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-5 shadow-[4px_4px_0_#cb2957] transition hover:-translate-y-0.5 hover:border-crimson-900 hover:shadow-[5px_5px_0_var(--shadow-ink)] active:scale-[0.99]"
+              className="group rounded-2xl border border-crimson-900/15 bg-silver-200 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500/80 active:scale-[0.99]"
             >
               <div className="flex items-center justify-between text-xs text-crimson-900/65">
                 <span className="font-semibold">{other.category}</span>

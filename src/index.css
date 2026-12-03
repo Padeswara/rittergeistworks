@@ -16,6 +16,7 @@
 }
 
 html {
+  scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
   background-color: #eeeeee;
@@ -60,6 +61,17 @@ html::-webkit-scrollbar {
   }
 }
 
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .orbit-stage {
   --r-inner: 92px;
   --r-outer: 156px;
@@ -85,97 +97,16 @@ section {
   contain-intrinsic-size: 500px;
 }
 
-/* Subtle editorial manga halftone dot grid */
-.bg-halftone {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.2px, transparent 1.2px);
-  background-size: 20px 20px;
-}
-
-html.dark .bg-halftone {
-  background-image: radial-gradient(rgba(238, 238, 238, 0.14) 1.2px, transparent 1.2px);
-}
-
-/* Anime slash CTA button (#000000 / #CB2957 / #DDDDDD / #EEEEEE) */
 .btn-anime {
-  position: relative;
-  overflow: hidden;
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.25s ease,
     background-color 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease;
 }
 
-.btn-anime::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: translateX(-130%) skewX(-24deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(238, 238, 238, 0.65),
-    rgba(203, 41, 87, 0.45),
-    transparent
-  );
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.btn-anime:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    3px 3px 0 #cb2957,
-    0 8px 24px -6px rgba(203, 41, 87, 0.35);
-}
-
-.btn-anime:hover::after {
-  transform: translateX(130%) skewX(-24deg);
-}
-
 .btn-anime:active {
-  transform: scale(0.96);
-}
-
-/* Diagonal katana light sweep on card hover */
-.anime-slash-sweep {
-  position: relative;
-  overflow: hidden;
-}
-
-.anime-slash-sweep::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -75%;
-  width: 50%;
-  transform: skewX(-25deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(203, 41, 87, 0.22),
-    rgba(255, 255, 255, 0.45),
-    transparent
-  );
-  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.group:hover .anime-slash-sweep::after,
-.anime-slash-sweep:hover::after {
-  left: 135%;
-}
-
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  transform: scale(0.97);
 }
 
 .animate-orbit-inner {

@@ -112,14 +112,7 @@ export default function RulerScrollbar() {
         Math.max(0, (clientY - rect.top - PAD_Y) / usable),
       )
       const target = ratio * maxScroll
-      if (window.__lenis) {
-        window.__lenis.scrollTo(
-          target,
-          immediate ? { immediate: true } : { duration: 1.0 },
-        )
-      } else {
-        window.scrollTo({ top: target, behavior: immediate ? 'auto' : 'smooth' })
-      }
+      window.scrollTo({ top: target, behavior: immediate ? 'auto' : 'smooth' })
     },
     [maxScroll],
   )
@@ -214,7 +207,7 @@ export default function RulerScrollbar() {
         >
           <span
             ref={badgeTextRef}
-            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-500 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-[#eeeeee] shadow-[2px_2px_0_var(--shadow-ink)]"
+            className="mr-1.5 -translate-y-1/2 rounded bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-[#eeeeee]"
           >
             0px
           </span>

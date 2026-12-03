@@ -163,12 +163,7 @@ export default function Experience() {
     const stepRatio = (idx + 0.15) / experiences.length
     const trackTop = window.scrollY + track.getBoundingClientRect().top - 73
     const target = trackTop + stepRatio * scrollable
-
-    if (window.__lenis) {
-      window.__lenis.scrollTo(target, { duration: 0.9 })
-    } else {
-      window.scrollTo({ top: target, behavior: 'smooth' })
-    }
+    window.scrollTo({ top: target, behavior: 'smooth' })
   }
 
   const activeItem = experiences[activeIndex]
@@ -207,10 +202,10 @@ export default function Experience() {
       </div>
 
       {/* Desktop (lg+): Pinned Scroll + Horizontal Stepper + Asymmetric Split */}
-      <div ref={trackRef} className="relative hidden lg:block lg:h-[1000vh]">
+      <div ref={trackRef} className="relative hidden lg:block lg:h-[400vh]">
         <div className="sticky top-[73px] flex h-[calc(100vh-73px)] flex-col justify-center overflow-hidden py-10">
           {/* Top Header & Horizontal Progress Stepper */}
-          <div className="flex flex-col gap-6 border-b border-crimson-900/20 pb-8">
+          <div className="flex flex-col gap-6 border-b border-crimson-900/15 pb-8">
             <div className="flex items-end justify-between gap-6">
               <div>
                 <SectionTag title="Career Path" />
@@ -218,8 +213,8 @@ export default function Experience() {
                   Work Experience
                 </h2>
               </div>
-              <span className="font-mono text-xs font-semibold text-crimson-900/60">
-                STEP {String(activeIndex + 1).padStart(2, '0')} /{' '}
+              <span className="font-mono text-xs font-medium text-crimson-900/55">
+                {String(activeIndex + 1).padStart(2, '0')} /{' '}
                 {String(experiences.length).padStart(2, '0')}
               </span>
             </div>
@@ -339,9 +334,9 @@ export default function Experience() {
             <div className="lg:col-span-7">
               <div
                 data-lenis-prevent
-                className="anime-slash-sweep relative h-[340px] overflow-y-auto overscroll-contain rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-8 shadow-[6px_6px_0_#cb2957]"
+                className="relative h-[340px] overflow-y-auto overscroll-contain rounded-2xl border border-crimson-900/15 bg-silver-200 p-8"
               >
-                <p className="font-mono text-xs font-bold tracking-widest text-crimson-500 uppercase">
+                <p className="font-mono text-xs font-semibold tracking-wider text-crimson-500 uppercase">
                   Key Contributions
                 </p>
                 <div className="mt-5 space-y-4">

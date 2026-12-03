@@ -72,7 +72,7 @@ export default function Footer() {
                   rel="noreferrer"
                   aria-label={name}
                   title={name}
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl border-2 border-crimson-500/70 bg-graphite-900 ${color} shadow-[3px_3px_0_#cb2957] transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-900 hover:bg-crimson-500/20`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl border border-crimson-900/15 bg-graphite-900 ${color} transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-500`}
                 >
                   <Icon className="h-5 w-5" />
                 </a>

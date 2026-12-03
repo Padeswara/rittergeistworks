@@ -6,7 +6,7 @@ import { projects } from '../data/projects'
 
 export function ToolBadge({ name }) {
   return (
-    <span className="inline-flex items-center rounded-md border border-crimson-900/40 bg-graphite-900/75 px-2 py-0.5 text-[11px] font-semibold text-crimson-900">
+    <span className="inline-flex items-center rounded-md border border-crimson-900/15 bg-graphite-900/75 px-2 py-0.5 text-[11px] font-medium text-crimson-900/85">
       {name}
     </span>
   )
@@ -17,19 +17,13 @@ function ProjectCard({ project, index }) {
   const indexStr = String(index + 1).padStart(2, '0')
 
   return (
-    <AnimeReveal delay={(index % 3) * 80} className="h-full">
+    <AnimeReveal delay={(index % 3) * 60} className="h-full">
       <Link
         to={`/projects/${project.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-crimson-900/25 bg-silver-200 shadow-[5px_5px_0_var(--shadow-ink)] transition-all duration-300 hover:-translate-y-1 hover:border-crimson-900 hover:shadow-[7px_7px_0_#cb2957] active:scale-[0.98]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-crimson-900/15 bg-silver-200 transition-all duration-300 hover:-translate-y-1 hover:border-crimson-500/80 hover:shadow-[0_10px_28px_-10px_rgba(203,41,87,0.28)] active:scale-[0.99]"
       >
-        {/* Preview Capture or Palette Placeholder */}
-        <div className="anime-slash-sweep relative aspect-[16/10] w-full overflow-hidden border-b-2 border-crimson-500/40 bg-graphite-900/75">
-          {/* Tactical HUD Corner Brackets on Hover */}
-          <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-900" />
-          <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-transparent transition-all duration-300 group-hover:border-crimson-900" />
-          <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-900" />
-          <span className="pointer-events-none absolute right-2.5 bottom-2.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-transparent transition-all duration-300 group-hover:border-crimson-900" />
-
+        {/* Preview Capture or Placeholder */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-crimson-900/10 bg-graphite-900/75">
           {!imgError && project.image ? (
             <img
               src={project.image}
@@ -39,14 +33,14 @@ function ProjectCard({ project, index }) {
               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
-            <div className="bg-halftone flex h-full w-full flex-col items-center justify-center p-5 text-center">
-              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-crimson-900/60 bg-crimson-500 font-mono text-xs font-bold text-[#eeeeee] shadow-[2px_2px_0_var(--shadow-ink)]">
+            <div className="flex h-full w-full flex-col items-center justify-center p-5 text-center">
+              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-crimson-500 font-mono text-xs font-bold text-[#eeeeee]">
                 {indexStr}
               </div>
               <span className="text-sm font-semibold text-crimson-900">
                 {project.title}
               </span>
-              <span className="mt-0.5 text-xs text-crimson-900/65">
+              <span className="mt-0.5 text-xs text-crimson-900/60">
                 Preview Placeholder
               </span>
             </div>
