@@ -15,6 +15,8 @@ export default function ProjectDetailPage() {
   }
 
   const project = projects[projectIndex]
+  const liveHref = project.liveUrl || project.vercelUrl
+  const isVercel = Boolean(project.vercelUrl)
   const otherProjects = projects
     .filter((p) => p.slug !== project.slug)
     .slice(0, 3)
@@ -42,7 +44,7 @@ export default function ProjectDetailPage() {
         </div>
 
         {/* External Links */}
-        {project.githubUrl || project.vercelUrl ? (
+        {project.githubUrl || liveHref ? (
           <div className="flex flex-wrap items-center gap-3">
             <GithubButton
               href={project.githubUrl}
@@ -50,9 +52,10 @@ export default function ProjectDetailPage() {
               label="GitHub Repository"
             />
             <VercelButton
-              href={project.vercelUrl}
+              href={liveHref}
               size="md"
-              label="Visit Live Vercel"
+              isVercel={isVercel}
+              label={isVercel ? 'Visit Live Vercel' : 'Visit Live Site'}
             />
           </div>
         ) : (
@@ -72,7 +75,7 @@ export default function ProjectDetailPage() {
       )}
 
       {/* Large Capture / Palette Placeholder */}
-      <div className="mt-10 overflow-hidden rounded-2xl border-2 border-crimson-500/60 bg-silver-200 shadow-[6px_6px_0_#167d8d]">
+      <div className="mt-10 overflow-hidden rounded-2xl border-2 border-crimson-500/70 bg-silver-200 shadow-[6px_6px_0_#cb2957]">
         {!imgError && project.image ? (
           <img
             src={project.image}
@@ -82,7 +85,7 @@ export default function ProjectDetailPage() {
           />
         ) : (
           <div className="bg-halftone flex aspect-[16/10] w-full flex-col items-center justify-center p-8 text-center">
-            <div className="mb-3 h-14 w-14 rounded-2xl border-2 border-crimson-900 bg-crimson-500 shadow-[3px_3px_0_#071b2b]" />
+            <div className="mb-3 h-14 w-14 rounded-2xl border-2 border-crimson-900 bg-crimson-500 shadow-[3px_3px_0_#000000]" />
             <span className="text-base font-bold text-crimson-900">
               {project.title}
             </span>
@@ -109,13 +112,13 @@ export default function ProjectDetailPage() {
           ))}
         </div>
 
-        <aside className="space-y-6 rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-6 shadow-[5px_5px_0_#167d8d] lg:col-span-4">
+        <aside className="space-y-6 rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-6 shadow-[5px_5px_0_#cb2957] lg:col-span-4">
           <div>
             <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
-              Client / Author
+              Client
             </p>
             <p className="mt-1 text-sm font-medium text-crimson-900">
-              Padeswara Bima (Rittergeist.)
+              {project.client || 'Personal Project'}
             </p>
           </div>
           <div>
@@ -132,14 +135,14 @@ export default function ProjectDetailPage() {
             <p className="text-xs font-bold tracking-wider text-crimson-900/60 uppercase">
               Live Deployment
             </p>
-            {project.vercelUrl ? (
+            {liveHref ? (
               <a
-                href={project.vercelUrl}
+                href={liveHref}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline underline-offset-4 hover:text-crimson-500"
+                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline decoration-crimson-500 underline-offset-4 hover:text-crimson-900/75"
               >
-                {project.vercelUrl.replace('https://', '')}
+                {liveHref.replace('https://', '')}
               </a>
             ) : (
               <p className="mt-1 text-sm text-crimson-900/50">—</p>
@@ -154,7 +157,7 @@ export default function ProjectDetailPage() {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline underline-offset-4 hover:text-crimson-500"
+                className="mt-1 block truncate text-sm font-semibold text-crimson-900 underline decoration-crimson-500 underline-offset-4 hover:text-crimson-900/75"
               >
                 {project.githubUrl.replace('https://', '')}
               </a>
@@ -173,7 +176,7 @@ export default function ProjectDetailPage() {
             <Link
               key={other.slug}
               to={`/projects/${other.slug}`}
-              className="group rounded-2xl border-2 border-crimson-500/60 bg-silver-200 p-5 shadow-[4px_4px_0_#167d8d] transition hover:-translate-y-0.5 hover:border-crimson-900 hover:shadow-[5px_5px_0_#b9e4e8] active:scale-[0.99]"
+              className="group rounded-2xl border-2 border-crimson-500/70 bg-silver-200 p-5 shadow-[4px_4px_0_#cb2957] transition hover:-translate-y-0.5 hover:border-crimson-900 hover:shadow-[5px_5px_0_var(--shadow-ink)] active:scale-[0.99]"
             >
               <div className="flex items-center justify-between text-xs text-crimson-900/65">
                 <span className="font-semibold">{other.category}</span>

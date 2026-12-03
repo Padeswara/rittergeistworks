@@ -6,9 +6,7 @@ export default function AnimeEffects() {
   useEffect(() => {
     if (
       typeof window === 'undefined' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(pointer: coarse)').matches ||
-      window.innerWidth < 768
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return
     }
@@ -50,7 +48,7 @@ export default function AnimeEffects() {
       ctx.rotate(rot)
       ctx.globalAlpha = Math.max(0, alpha)
       ctx.fillStyle = color
-      ctx.strokeStyle = '#071b2b'
+      ctx.strokeStyle = '#000000'
       ctx.lineWidth = 1.8
       ctx.beginPath()
       for (let i = 0; i < 4; i += 1) {
@@ -135,13 +133,13 @@ export default function AnimeEffects() {
       ctx.lineJoin = 'round'
       ctx.lineCap = 'round'
 
-      // 1. Cheap layered teal rim halo + crisp #071B2B navy ink outline
+      // 1. Cheap layered #CB2957 crimson rim halo + crisp #000000 black ink outline
       ctx.lineWidth = 8 / scale
-      ctx.strokeStyle = 'rgba(22, 125, 141, 0.38)'
+      ctx.strokeStyle = 'rgba(203, 41, 87, 0.35)'
       ctx.stroke(path)
 
       ctx.lineWidth = 5.2 / scale
-      ctx.strokeStyle = '#071b2b'
+      ctx.strokeStyle = '#000000'
       ctx.stroke(path)
 
       // 2. Fill whole cloud with the shadow tone first
@@ -226,23 +224,25 @@ export default function AnimeEffects() {
         // Early impact-frame bright fill (first 40% of animation)
         if (b.progress < 0.42) {
           ctx.globalAlpha = (1 - b.progress / 0.42) * 0.85
-          ctx.fillStyle = b.progress < 0.14 ? '#eeeeee' : '#b9e4e8'
+          ctx.fillStyle = b.progress < 0.14 ? '#eeeeee' : '#cb2957'
           ctx.fill()
         }
 
-        // Bold #B9E4E8 jagged outline with #167D8D glow halo
-        ctx.globalAlpha = alpha * 0.4
-        ctx.strokeStyle = '#167d8d'
+        // Bold #CB2957 jagged outline with glow halo
+        ctx.globalAlpha = alpha * 0.55
+        ctx.strokeStyle = '#cb2957'
         ctx.lineWidth = Math.max(2.4, 7.5 * (1 - b.progress))
         ctx.stroke()
 
         ctx.globalAlpha = alpha
-        ctx.strokeStyle = b.progress < 0.25 ? '#eeeeee' : '#b9e4e8'
+        ctx.strokeStyle = b.progress < 0.25 ? '#eeeeee' : '#cb2957'
         ctx.lineWidth = Math.max(1.2, 3.8 * (1 - b.progress))
         ctx.stroke()
 
-        // Secondary outer #EEEEEE shockwave ring
-        ctx.strokeStyle = '#eeeeee'
+        // Secondary outer shockwave ring (dark/light adaptive)
+        ctx.strokeStyle = document.documentElement.classList.contains('dark')
+          ? '#eeeeee'
+          : '#000000'
         ctx.lineWidth = Math.max(0.8, 1.8 * (1 - b.progress))
         ctx.beginPath()
         ctx.arc(0, 0, outerR * 1.12, 0, Math.PI * 2)
@@ -267,8 +267,8 @@ export default function AnimeEffects() {
 
         ctx.save()
         ctx.lineCap = 'round'
-        ctx.globalAlpha = alpha * 0.35
-        ctx.strokeStyle = '#167d8d'
+        ctx.globalAlpha = alpha * 0.5
+        ctx.strokeStyle = '#cb2957'
         ctx.lineWidth = Math.max(2, a.width * 2 * (1 - a.progress))
         ctx.beginPath()
         ctx.arc(a.x, a.y, r, startA, endA)
@@ -314,9 +314,9 @@ export default function AnimeEffects() {
         ctx.rotate(s.angle)
         ctx.globalAlpha = alpha
 
-        // Soft #167D8D outer halo
-        ctx.globalAlpha = alpha * 0.4
-        ctx.fillStyle = '#167d8d'
+        // Soft #CB2957 crimson outer halo
+        ctx.globalAlpha = alpha * 0.5
+        ctx.fillStyle = '#cb2957'
         ctx.beginPath()
         ctx.moveTo(-len * 1.08, 0)
         ctx.lineTo(0, -thick * 1.8)
@@ -325,9 +325,9 @@ export default function AnimeEffects() {
         ctx.closePath()
         ctx.fill()
 
-        // Outer #B9E4E8 blade diamond
+        // Outer #CB2957 crimson blade diamond
         ctx.globalAlpha = alpha
-        ctx.fillStyle = '#b9e4e8'
+        ctx.fillStyle = '#cb2957'
         ctx.beginPath()
         ctx.moveTo(-len, 0)
         ctx.lineTo(0, -thick)
@@ -394,7 +394,7 @@ export default function AnimeEffects() {
         ctx.rotate(sh.rot)
         ctx.globalAlpha = Math.min(1, sh.life * 1.6)
         ctx.fillStyle = sh.color
-        ctx.strokeStyle = '#071b2b'
+        ctx.strokeStyle = '#000000'
         ctx.lineWidth = 1.6
         ctx.beginPath()
         ctx.moveTo(0, -sh.size)
@@ -466,16 +466,13 @@ export default function AnimeEffects() {
       }
     }
 
-    const sparkPalette = ['#eeeeee', '#b9e4e8', '#167d8d', '#eeeeee']
-    let nextBurstId = 1
-
     const spawnBurst = (x, y, isInteractive) => {
-      // Allow at most 2 concurrent click cloud animations; ignore new clicks until one finishes
-      const activeBursts = new Set(clouds.map((c) => c.burstId))
-      if (activeBursts.size >= 2) return
+      // Only allow 1 active click cloud burst at a time; wait until all clouds disappear
+      if (clouds.length > 0) return
 
-      const burstId = nextBurstId
-      nextBurstId += 1
+      const isDark = document.documentElement.classList.contains('dark')
+      const inkColor = isDark ? '#eeeeee' : '#000000'
+      const sparkPalette = [inkColor, '#cb2957', '#dddddd', inkColor]
 
       // 1. Filled Jagged Sakuga Impact Explosion
       const pts = isInteractive ? 13 : 10
@@ -500,7 +497,7 @@ export default function AnimeEffects() {
           startAngle: Math.random() * Math.PI * 2,
           sweep: 1.4 + Math.random() * 1.2,
           width: isInteractive ? 5 : 3.5,
-          color: i === 0 ? '#b9e4e8' : '#eeeeee',
+          color: i === 0 ? '#cb2957' : inkColor,
           progress: 0,
         })
       }
@@ -526,27 +523,27 @@ export default function AnimeEffects() {
         })
       }
 
-      // 4. Procedural Cel-Shaded Anime Cumulus Clouds
-      const cloudCount = isInteractive ? 6 : 3
+      // 4. Procedural Cel-Shaded Anime Cumulus Clouds (3 clouds)
+      const cloudCount = 3
+      const isMobile = width < 768
       for (let i = 0; i < cloudCount; i += 1) {
         const ang = (Math.PI * 2 * i) / cloudCount + (Math.random() - 0.5) * 0.45
-        const spd = isInteractive ? 3 + Math.random() * 3.5 : 2 + Math.random() * 2.3
-        const isCrimsonCloud = i % 3 === 0
+        const spd = isMobile ? 2.2 + Math.random() * 2.2 : 3 + Math.random() * 3.2
+        const isCrimsonCloud = i === 0
         clouds.push({
-          burstId,
-          x: x + Math.cos(ang) * 16,
-          y: y + Math.sin(ang) * 12,
-          vx: Math.cos(ang) * spd * 1.25,
+          x: x + Math.cos(ang) * 14,
+          y: y + Math.sin(ang) * 10,
+          vx: Math.cos(ang) * spd * 1.2,
           vy: Math.sin(ang) * spd * 0.8 - 0.9,
-          size: isInteractive ? 24 + Math.random() * 12 : 17 + Math.random() * 7,
+          size: isMobile ? 17 + Math.random() * 6 : 22 + Math.random() * 10,
           rot: (Math.random() - 0.5) * 0.3,
           flipX: Math.random() > 0.5 ? 1 : -1,
           shape: makeCloudShape(),
           life: 1,
-          baseFill: isCrimsonCloud ? '#b9e4e8' : '#eeeeee',
-          shadeFill: isCrimsonCloud ? '#167d8d' : '#b9e4e8',
-          creaseColor: isCrimsonCloud ? '#071b2b' : '#167d8d',
-          highlight: '#ffffff',
+          baseFill: isCrimsonCloud ? '#cb2957' : '#ffffff',
+          shadeFill: isCrimsonCloud ? '#961c3f' : '#dddddd',
+          creaseColor: '#000000',
+          highlight: '#eeeeee',
         })
       }
 
@@ -598,23 +595,37 @@ export default function AnimeEffects() {
           rot: Math.random() * Math.PI,
           vRot: 0.08,
           life: 1,
-          color: i % 2 === 0 ? '#eeeeee' : '#b9e4e8',
+          color: i % 2 === 0 ? inkColor : '#cb2957',
         })
       }
 
       startLoop()
     }
 
-    const onPointerDown = (e) => {
-      if (e.pointerType === 'touch' || width < 768) return
-
-      const rect = canvas.getBoundingClientRect()
-      const x = e.clientX - rect.left
-      const y = e.clientY - rect.top
-      const isInteractive = Boolean(
-        e.target?.closest?.('button, a, [role="button"], input[type="submit"]'),
+    const onClick = (e) => {
+      const clickable = e.target?.closest?.(
+        'button, a, [role="button"], input[type="submit"]',
       )
-      spawnBurst(x, y, isInteractive)
+      if (!clickable) return
+
+      let rect = canvas.getBoundingClientRect()
+      if (
+        canvas.width === 0 ||
+        Math.abs(rect.width - width) > 2 ||
+        Math.abs(rect.height - height) > 2
+      ) {
+        resize()
+        rect = canvas.getBoundingClientRect()
+      }
+
+      let x = e.clientX - rect.left
+      let y = e.clientY - rect.top
+      if (e.clientX === 0 && e.clientY === 0) {
+        const elRect = clickable.getBoundingClientRect()
+        x = elRect.left + elRect.width / 2 - rect.left
+        y = elRect.top + elRect.height / 2 - rect.top
+      }
+      spawnBurst(x, y, true)
     }
 
     let lastScrollY = window.scrollY
@@ -629,6 +640,9 @@ export default function AnimeEffects() {
       const dir = delta > 0 ? -1 : 1
       const spawnCount = Math.min(6, Math.floor(absDelta / 14))
       const marginZone = Math.max(54, (width - 1280) / 2)
+
+      const isDark = document.documentElement.classList.contains('dark')
+      const inkColor = isDark ? '#eeeeee' : '#000000'
 
       for (let i = 0; i < spawnCount; i += 1) {
         const isLeft = Math.random() > 0.5
@@ -647,47 +661,32 @@ export default function AnimeEffects() {
           width: Math.random() > 0.7 ? 2.4 : 1.3,
           maxAlpha: 0.25 + Math.random() * 0.3,
           life: 1,
-          color: Math.random() > 0.65 ? '#eeeeee' : Math.random() > 0.3 ? '#b9e4e8' : '#167d8d',
+          color: Math.random() > 0.5 ? inkColor : Math.random() > 0.25 ? '#cb2957' : '#dddddd',
         })
       }
 
       startLoop()
     }
 
-    window.addEventListener('pointerdown', onPointerDown, { passive: true })
+    window.addEventListener('click', onClick, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', resize)
+    window.visualViewport?.addEventListener('resize', resize)
 
     return () => {
-      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('click', onClick)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', resize)
+      window.visualViewport?.removeEventListener('resize', resize)
       if (rafId !== null) cancelAnimationFrame(rafId)
     }
   }, [])
 
   return (
-    <>
-      {/* Desktop-only zero-idle-CPU canvas for custom Sakuga VFX */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[60] hidden h-full w-full md:block"
-      />
-
-      {/* Editorial Japanese Tech-Anime Left Margin HUD Watermark (Desktop XL+) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-[92px] bottom-8 left-4 z-30 hidden flex-col items-center justify-between select-none xl:flex"
-      >
-        <span className="font-mono text-[10px] font-bold text-crimson-900/50">+</span>
-        <div className="flex items-center gap-2 [writing-mode:vertical-rl]">
-          <span className="font-mono text-[10px] font-semibold tracking-[0.35em] text-crimson-900/35 uppercase">
-            RITTERGEISTWORKS // PORTFOLIO // SYS.026
-          </span>
-        </div>
-        <span className="font-mono text-[10px] font-bold text-crimson-900/50">+</span>
-      </div>
-    </>
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[60] h-full w-full"
+    />
   )
 }

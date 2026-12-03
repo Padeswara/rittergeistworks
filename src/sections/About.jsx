@@ -18,7 +18,7 @@ export default function About() {
       <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: Profile Card with GitHub Avatar */}
         <AnimeReveal className="lg:col-span-5">
-          <div className="group anime-slash-sweep relative aspect-[4/5] w-full overflow-hidden rounded-2xl border-2 border-crimson-500/60 bg-silver-200 shadow-[6px_6px_0_#167d8d] transition-transform duration-300 hover:-translate-y-1">
+          <div className="group anime-slash-sweep relative aspect-[4/5] w-full overflow-hidden rounded-2xl border-2 border-crimson-500/70 bg-silver-200 shadow-[6px_6px_0_#cb2957] transition-transform duration-300 hover:-translate-y-1">
             <div className="bg-halftone pointer-events-none absolute inset-0 opacity-70" />
 
             {/* Tactical Corner Brackets */}
@@ -38,7 +38,7 @@ export default function About() {
                   alt="Muhammad Padeswara Bimata Agung"
                   loading="lazy"
                   onError={() => setAvatarErr(true)}
-                  className="h-44 w-44 rounded-2xl border-2 border-crimson-900 object-cover shadow-[5px_5px_0_#071b2b] transition-transform duration-300 group-hover:scale-105 md:h-52 md:w-52"
+                  className="h-44 w-44 rounded-2xl border-2 border-crimson-900 object-cover shadow-[5px_5px_0_#000000] transition-transform duration-300 group-hover:scale-105 md:h-52 md:w-52"
                 />
                 <span className="mt-5 font-logo text-lg font-extrabold text-crimson-900">
                   Rittergeist.
@@ -60,36 +60,29 @@ export default function About() {
 
         {/* Right: Real Bio */}
         <AnimeReveal delay={120} className="lg:col-span-7">
-          <SectionTag index="01" title="About Me" />
+          <SectionTag title="About Me" />
 
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-crimson-900 md:text-4xl">
             Muhammad Padeswara Bimata Agung
           </h2>
-          <p className="mt-1 text-base font-semibold text-crimson-500">
-            UI Engineer at KG Media (Kompas Gramedia Media)
+          <p className="mt-2 inline-block border-b-2 border-crimson-500 pb-0.5 text-base font-semibold text-crimson-900/90">
+            Frontend Developer
           </p>
 
           <div className="mt-6 space-y-4 text-sm leading-relaxed text-crimson-900/80 md:text-base">
             <p>
-              I&apos;m a UI Engineer and frontend developer with a background in
-              Information Technology from{' '}
-              <span className="font-semibold text-crimson-900">
-                Universitas Brawijaya
-              </span>{' '}
-              and a strong foundation in User-Centered Design (UI/UX). At{' '}
-              <span className="font-semibold text-crimson-900">
-                KG Media (Kompas Gramedia)
-              </span>
-              , I craft interactive multimedia web experiences and special
-              digital stories.
+              Creative Frontend Developer at{' '}
+              <span className="font-semibold text-crimson-900">KG Media</span>{' '}
+              with an Information Technology background. I bridge the gap between
+              concept and code, turning ideas into intuitive user flows,
+              responsive landing pages, and interactive web products.
             </p>
             <p>
-              Outside of editorial web engineering, I build personal creative
-              tools, productivity web apps, and browser games under{' '}
+              Experienced in building dynamic web experiences using{' '}
               <span className="font-semibold text-crimson-900">
-                Rittergeistworks
-              </span>{' '}
-              using React, Vite, Tailwind CSS, JavaScript, and Supabase.
+                React, Tailwind CSS, Vite, and modern JavaScript
+              </span>
+              , with a strong focus on design craftsmanship and user engagement.
             </p>
           </div>
 
@@ -97,7 +90,7 @@ export default function About() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border-2 border-crimson-500/50 bg-silver-200 p-4 shadow-[4px_4px_0_#167d8d]"
+                className="rounded-xl border-2 border-crimson-500/60 bg-silver-200 p-4 shadow-[4px_4px_0_#cb2957]"
               >
                 <p className="font-logo text-2xl font-extrabold text-crimson-900 md:text-3xl">
                   {stat.value}

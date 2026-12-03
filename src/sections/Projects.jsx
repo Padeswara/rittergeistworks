@@ -20,7 +20,7 @@ function ProjectCard({ project, index }) {
     <AnimeReveal delay={(index % 3) * 80} className="h-full">
       <Link
         to={`/projects/${project.slug}`}
-        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-crimson-500/50 bg-silver-200 shadow-[5px_5px_0_#167d8d] transition-all duration-300 hover:-translate-y-1 hover:border-crimson-900 hover:shadow-[7px_7px_0_#b9e4e8] active:scale-[0.98]"
+        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-crimson-900/25 bg-silver-200 shadow-[5px_5px_0_var(--shadow-ink)] transition-all duration-300 hover:-translate-y-1 hover:border-crimson-900 hover:shadow-[7px_7px_0_#cb2957] active:scale-[0.98]"
       >
         {/* Preview Capture or Palette Placeholder */}
         <div className="anime-slash-sweep relative aspect-[16/10] w-full overflow-hidden border-b-2 border-crimson-500/40 bg-graphite-900/75">
@@ -40,7 +40,7 @@ function ProjectCard({ project, index }) {
             />
           ) : (
             <div className="bg-halftone flex h-full w-full flex-col items-center justify-center p-5 text-center">
-              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-crimson-900/60 bg-crimson-500 font-mono text-xs font-bold text-crimson-900 shadow-[2px_2px_0_#071b2b]">
+              <div className="mb-2.5 flex h-10 w-10 items-center justify-center rounded-xl border-2 border-crimson-900/60 bg-crimson-500 font-mono text-xs font-bold text-[#eeeeee] shadow-[2px_2px_0_var(--shadow-ink)]">
                 {indexStr}
               </div>
               <span className="text-sm font-semibold text-crimson-900">
@@ -57,14 +57,18 @@ function ProjectCard({ project, index }) {
         <div className="flex flex-1 flex-col p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2 text-xs text-crimson-900/70">
             <span className="font-semibold">{project.category}</span>
-            <span className="font-mono font-semibold">
-              #{indexStr} &bull; {project.year}
-            </span>
+            <span className="font-mono font-semibold">{project.year}</span>
           </div>
 
           <h3 className="mt-2 text-lg font-bold tracking-tight text-crimson-900 sm:text-xl">
             {project.title}
           </h3>
+
+          {project.client && (
+            <p className="mt-1 text-xs font-semibold text-crimson-500">
+              Client: {project.client}
+            </p>
+          )}
 
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-crimson-900/75">
             {project.summary}
@@ -101,7 +105,7 @@ export default function Projects() {
       <div className="w-full">
         <AnimeReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <SectionTag index="02" title="Selected Work" />
+            <SectionTag title="Selected Work" />
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-crimson-900 md:text-4xl">
               Featured Projects
             </h2>

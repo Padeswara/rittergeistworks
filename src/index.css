@@ -1,20 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-graphite-900: #071b2b;
-  --color-crimson-900: #eeeeee;
-  --color-crimson-600: #167d8d;
-  --color-crimson-500: #167d8d;
-  --color-silver-200: #0e2c40;
-  --color-silver-100: #b9e4e8;
+  --color-graphite-900: #eeeeee;
+  --color-crimson-900: #000000;
+  --color-crimson-600: #dddddd;
+  --color-crimson-500: #cb2957;
+  --color-silver-200: #dddddd;
+  --color-silver-100: #cb2957;
   --font-sans: "Poppins", sans-serif;
   --font-logo: "Syne", sans-serif;
+}
+
+:root {
+  --shadow-ink: #000000;
 }
 
 html {
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background-color: #071b2b;
+  background-color: #eeeeee;
+  color: #000000;
+}
+
+html.dark {
+  --color-graphite-900: #000000;
+  --color-crimson-900: #eeeeee;
+  --color-crimson-600: #222226;
+  --color-silver-200: #141416;
+  --shadow-ink: #dddddd;
+  background-color: #000000;
   color: #eeeeee;
 }
 
@@ -71,13 +85,17 @@ section {
   contain-intrinsic-size: 500px;
 }
 
-/* Subtle teal-ice halftone dot grid */
+/* Subtle editorial manga halftone dot grid */
 .bg-halftone {
-  background-image: radial-gradient(rgba(22, 125, 141, 0.25) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.2px, transparent 1.2px);
   background-size: 20px 20px;
 }
 
-/* Anime slash CTA button (#071B2B / #167D8D / #B9E4E8 / #EEEEEE) */
+html.dark .bg-halftone {
+  background-image: radial-gradient(rgba(238, 238, 238, 0.14) 1.2px, transparent 1.2px);
+}
+
+/* Anime slash CTA button (#000000 / #CB2957 / #DDDDDD / #EEEEEE) */
 .btn-anime {
   position: relative;
   overflow: hidden;
@@ -96,8 +114,8 @@ section {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(185, 228, 232, 0.5),
-    rgba(22, 125, 141, 0.45),
+    rgba(238, 238, 238, 0.65),
+    rgba(203, 41, 87, 0.45),
     transparent
   );
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -107,8 +125,8 @@ section {
 .btn-anime:hover {
   transform: translateY(-2px);
   box-shadow:
-    3px 3px 0 #167d8d,
-    0 8px 24px -6px rgba(185, 228, 232, 0.35);
+    3px 3px 0 #cb2957,
+    0 8px 24px -6px rgba(203, 41, 87, 0.35);
 }
 
 .btn-anime:hover::after {
@@ -136,8 +154,8 @@ section {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(22, 125, 141, 0.28),
-    rgba(185, 228, 232, 0.32),
+    rgba(203, 41, 87, 0.22),
+    rgba(255, 255, 255, 0.45),
     transparent
   );
   transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -147,6 +165,17 @@ section {
 .group:hover .anime-slash-sweep::after,
 .anime-slash-sweep:hover::after {
   left: 135%;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .animate-orbit-inner {

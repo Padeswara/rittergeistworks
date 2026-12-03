@@ -7,7 +7,6 @@ import {
   SiTailwindcss,
   SiVite,
 } from 'react-icons/si'
-import { Link } from 'react-router-dom'
 
 const innerOrbit = [
   {
@@ -67,9 +66,9 @@ function OrbitItem({ item, radiusVar, orbitClass }) {
         '--orbit-radius': `var(${radiusVar})`,
       }}
     >
-      <div className="group relative flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-crimson-500/60 bg-silver-200 shadow-[3px_3px_0_#167d8d] transition-transform duration-300 hover:scale-125 hover:border-crimson-900 md:h-16 md:w-16">
+      <div className="group relative flex h-14 w-14 items-center justify-center rounded-2xl border-0 bg-[#141416] shadow-[3px_3px_0_#cb2957] transition-transform duration-300 hover:scale-125 md:h-16 md:w-16">
         <Icon className={`h-7 w-7 md:h-8 md:w-8 ${item.color}`} />
-        <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500 bg-graphite-900 px-2 py-0.5 text-[11px] font-semibold text-crimson-900 opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+        <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500 bg-[#141416] px-2 py-0.5 text-[11px] font-semibold text-[#eeeeee] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
           {item.name}
         </span>
       </div>
@@ -92,66 +91,45 @@ export default function Hero() {
       <div className="relative z-10 grid w-full items-center gap-12 lg:grid-cols-12">
         {/* Left: Personal Portfolio Copy */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-crimson-500/60 bg-silver-200 px-3.5 py-1.5 text-xs font-semibold text-crimson-900 shadow-[3px_3px_0_#167d8d]">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-crimson-900 opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-crimson-900" />
-            </span>
-            <span className="font-mono text-[11px] tracking-wider">
-              SYS.ONLINE
-            </span>
-            <span className="text-crimson-900/40">//</span>
-            <span>Rittergeistworks.</span>
-          </div>
-
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-crimson-900 md:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-crimson-900 md:text-5xl lg:text-6xl">
             Hi, I&apos;m{' '}
-            <span className="inline-block rounded-lg bg-silver-200 px-2.5 text-crimson-900 shadow-[4px_4px_0_#167d8d]">
+            <span className="inline-block rounded-lg bg-crimson-500 px-2.5 text-[#eeeeee] shadow-[4px_4px_0_var(--shadow-ink)]">
               Padeswara.
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-sm leading-relaxed text-crimson-900/75 md:text-base">
-            UI Engineer at <span className="font-semibold text-crimson-900">KG Media (Kompas Gramedia)</span>.
-            Building interactive web experiences, digital storytelling, and
-            creative web applications with clean UI/UX and modern frontend tech.
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-crimson-900/80 md:text-lg">
+            Where{' '}
+            <span className="font-semibold italic text-crimson-500">
+              logic
+            </span>{' '}
+            breathes through the canvas, and{' '}
+            <span className="font-semibold italic text-crimson-500">
+              code
+            </span>{' '}
+            becomes poetry.
           </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              to="/#work"
-              className="btn-anime rounded-xl border-2 border-crimson-900 bg-crimson-900 px-6 py-3 text-sm font-semibold text-graphite-900 shadow-[4px_4px_0_#167d8d] hover:bg-crimson-500 hover:text-crimson-900"
-            >
-              View Projects
-            </Link>
-            <Link
-              to="/#contact"
-              className="rounded-xl border-2 border-crimson-500/70 bg-silver-200 px-6 py-3 text-sm font-semibold text-crimson-900 shadow-[4px_4px_0_#167d8d] transition-all duration-200 hover:-translate-y-0.5 hover:border-crimson-900 hover:bg-crimson-500 hover:text-crimson-900"
-            >
-              Contact Me
-            </Link>
-          </div>
         </div>
 
         {/* Right: Orbital Stage */}
         <div className="flex items-center justify-center lg:col-span-6">
           <div className="orbit-stage relative flex h-[340px] w-[340px] items-center justify-center md:h-[480px] md:w-[480px]">
             {/* Tactical Anime HUD Corner Reticles */}
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 font-mono text-sm font-bold text-crimson-500/70">⌜</span>
-            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 font-mono text-sm font-bold text-crimson-500/70">⌝</span>
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 font-mono text-sm font-bold text-crimson-500/70">⌞</span>
-            <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 font-mono text-sm font-bold text-crimson-500/70">⌟</span>
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 left-2 font-mono text-sm font-bold text-crimson-500">⌜</span>
+            <span aria-hidden="true" className="pointer-events-none absolute top-2 right-2 font-mono text-sm font-bold text-crimson-500">⌝</span>
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 font-mono text-sm font-bold text-crimson-500">⌞</span>
+            <span aria-hidden="true" className="pointer-events-none absolute right-2 bottom-2 font-mono text-sm font-bold text-crimson-500">⌟</span>
 
-            {/* Soft teal ambient center glow */}
+            {/* Soft #CB2957 ambient center glow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(22,125,141,0.35)_0%,transparent_70%)] md:h-72 md:w-72"
+              className="pointer-events-none absolute h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(203,41,87,0.18)_0%,transparent_70%)] md:h-72 md:w-72"
             />
 
             {/* Orbit guide rings */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute rounded-full border-2 border-crimson-500/30"
+              className="pointer-events-none absolute rounded-full border-2 border-crimson-900/20"
               style={{
                 width: 'calc(var(--r-inner) * 2)',
                 height: 'calc(var(--r-inner) * 2)',
@@ -159,7 +137,7 @@ export default function Hero() {
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute rounded-full border-2 border-dashed border-crimson-500/35"
+              className="pointer-events-none absolute rounded-full border-2 border-dashed border-crimson-500/50"
               style={{
                 width: 'calc(var(--r-outer) * 2)',
                 height: 'calc(var(--r-outer) * 2)',
@@ -167,7 +145,7 @@ export default function Hero() {
             />
 
             {/* Center RG core */}
-            <div className="group relative z-10 flex h-20 w-20 cursor-pointer items-center justify-center rounded-2xl border-2 border-crimson-900 bg-crimson-900 shadow-[5px_5px_0_#167d8d] transition-transform duration-300 hover:scale-105 md:h-24 md:w-24">
+            <div className="group relative z-10 flex h-20 w-20 cursor-pointer items-center justify-center rounded-2xl border-2 border-crimson-900 bg-crimson-900 shadow-[5px_5px_0_#cb2957] transition-transform duration-300 hover:scale-105 md:h-24 md:w-24">
               <span className="inline-flex items-center font-logo text-2xl font-extrabold tracking-tight text-graphite-900 md:text-3xl">
                 <span className="inline-block origin-right transition-transform duration-200 ease-out group-hover:scale-150">
                   R
@@ -176,7 +154,7 @@ export default function Hero() {
                   G
                 </span>
               </span>
-              <span className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500 bg-silver-200 px-2.5 py-0.5 text-xs font-semibold text-crimson-900 opacity-0 shadow-[2px_2px_0_#071b2b] transition-opacity duration-200 group-hover:opacity-100">
+              <span className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500 bg-silver-200 px-2.5 py-0.5 text-xs font-semibold text-crimson-900 opacity-0 shadow-[2px_2px_0_#cb2957] transition-opacity duration-200 group-hover:opacity-100">
                 Rittergeistworks.
               </span>
             </div>

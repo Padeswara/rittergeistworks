@@ -3,7 +3,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 const PAD_Y = 16
 const HIDE_DELAY_MS = 800
 
+function getContentMetrics() {
+  const header = document.querySelector('header')
+  const main = document.querySelector('main')
+  const footer = document.querySelector('footer')
+
+  const navHeight = header ? Math.round(header.getBoundingClientRect().height) : 73
+  const footerTop = footer ? footer.getBoundingClientRect().top : window.innerHeight
+  const footerVisible = Math.max(0, window.innerHeight - footerTop)
+
+  const contentMax = main
+    ? Math.max(0, main.offsetTop + main.offsetHeight - window.innerHeight)
+    : Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+
+  return { navHeight, footerVisible, contentMax }
+}
+
 export default function RulerScrollbar() {
+  const asideRef = useRef(null)
   const trackRef = useRef(null)
   const indicatorRef = useRef(null)
   const badgeTextRef = useRef(null)
@@ -17,14 +34,22 @@ export default function RulerScrollbar() {
 
   // Direct DOM update: ZERO React re-render during scroll
   const updateIndicatorDOM = useCallback(() => {
-    if (!indicatorRef.current || !badgeTextRef.current || !trackRef.current) return
-    const currentScroll = window.scrollY
+    if (
+      !asideRef.current ||
+      !indicatorRef.current ||
+      !badgeTextRef.current ||
+      !trackRef.current
+    ) {
+      return
+    }
+
+    const { navHeight, footerVisible, contentMax } = getContentMetrics()
+    asideRef.current.style.top = `${navHeight}px`
+    asideRef.current.style.bottom = `${footerVisible}px`
+
+    const currentScroll = Math.min(window.scrollY, contentMax)
     const usable = Math.max(1, trackRef.current.clientHeight - PAD_Y * 2)
-    const docMax = Math.max(
-      1,
-      document.documentElement.scrollHeight - window.innerHeight,
-    )
-    const progress = Math.min(1, Math.max(0, currentScroll / docMax))
+    const progress = contentMax > 0 ? Math.min(1, Math.max(0, currentScroll / contentMax)) : 0
     const indicatorTop = PAD_Y + progress * usable
 
     indicatorRef.current.style.transform = `translate3d(0, ${indicatorTop}px, 0)`
@@ -41,15 +66,12 @@ export default function RulerScrollbar() {
   }, [])
 
   const updateMetrics = useCallback(() => {
-    const docMax = Math.max(
-      0,
-      document.documentElement.scrollHeight - window.innerHeight,
-    )
-    setMaxScroll(docMax)
+    const { contentMax } = getContentMetrics()
+    setMaxScroll(contentMax)
+    updateIndicatorDOM()
     if (trackRef.current) {
       setTrackHeight(trackRef.current.clientHeight)
     }
-    updateIndicatorDOM()
   }, [updateIndicatorDOM])
 
   useEffect(() => {
@@ -67,7 +89,8 @@ export default function RulerScrollbar() {
     window.addEventListener('resize', updateMetrics)
 
     const observer = new ResizeObserver(updateMetrics)
-    observer.observe(document.documentElement)
+    const mainEl = document.querySelector('main')
+    observer.observe(mainEl || document.documentElement)
 
     return () => {
       cancelAnimationFrame(initRaf)
@@ -141,8 +164,9 @@ export default function RulerScrollbar() {
 
   return (
     <aside
+      ref={asideRef}
       aria-label="Ruler scrollbar"
-      className="fixed top-[73px] right-0 bottom-0 z-40 hidden w-12 select-none md:block"
+      className="fixed top-[73px] right-0 bottom-0 z-[45] hidden w-12 select-none md:block"
     >
       <div
         ref={trackRef}
@@ -154,29 +178,31 @@ export default function RulerScrollbar() {
         }}
         className="relative h-full w-full cursor-ns-resize border-l border-crimson-900/25 bg-graphite-900/90"
       >
-        {/* Ruler tick marks (memoized) */}
-        {ticks.map(({ val, top, isMajor, isMedium }) => (
-          <div
-            key={val}
-            style={{ top: `${top}px` }}
-            className="pointer-events-none absolute right-0 flex -translate-y-1/2 items-center"
-          >
-            {isMajor && val > 0 && val < usableHeight - 16 && (
-              <span className="mr-1.5 font-mono text-[9px] font-semibold leading-none text-crimson-900/70">
-                {val}
-              </span>
-            )}
-            <span
-              className={`block h-px ${
-                isMajor
-                  ? 'w-3.5 bg-crimson-900/70'
-                  : isMedium
-                    ? 'w-2.5 bg-crimson-900/45'
-                    : 'w-1.5 bg-crimson-900/20'
-              }`}
-            />
-          </div>
-        ))}
+        {/* Ruler tick marks (memoized, clipped to track bounds) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          {ticks.map(({ val, top, isMajor, isMedium }) => (
+            <div
+              key={val}
+              style={{ top: `${top}px` }}
+              className="pointer-events-none absolute right-0 flex -translate-y-1/2 items-center"
+            >
+              {isMajor && val > 0 && val < usableHeight - 16 && (
+                <span className="mr-1.5 font-mono text-[9px] font-semibold leading-none text-crimson-900/70">
+                  {val}
+                </span>
+              )}
+              <span
+                className={`block h-px ${
+                  isMajor
+                    ? 'w-3.5 bg-crimson-900/70'
+                    : isMedium
+                      ? 'w-2.5 bg-crimson-900/45'
+                      : 'w-1.5 bg-crimson-900/20'
+                }`}
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Active scroller needle + live px badge (Direct DOM transform) */}
         <div
@@ -188,7 +214,7 @@ export default function RulerScrollbar() {
         >
           <span
             ref={badgeTextRef}
-            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-900 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-crimson-900 shadow-[2px_2px_0_#071b2b]"
+            className="mr-1.5 -translate-y-1/2 rounded border border-crimson-500 bg-crimson-500 px-1.5 py-0.5 font-mono text-[9px] font-bold leading-none whitespace-nowrap text-[#eeeeee] shadow-[2px_2px_0_var(--shadow-ink)]"
           >
             0px
           </span>

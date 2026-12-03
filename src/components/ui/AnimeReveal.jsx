@@ -37,12 +37,9 @@ export function AnimeReveal({ children, delay = 0, className = '' }) {
   )
 }
 
-export function SectionTag({ index, title }) {
+export function SectionTag({ title }) {
   return (
-    <div className="inline-flex items-center gap-2.5 text-xs">
-      <span className="rounded border border-crimson-900/40 bg-crimson-500 px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-wider text-crimson-900 shadow-[2px_2px_0_#0e2c40]">
-        {index}
-      </span>
+    <div className="inline-flex items-center text-xs">
       <span className="font-semibold tracking-widest text-crimson-900/80 uppercase">
         {title}
       </span>
