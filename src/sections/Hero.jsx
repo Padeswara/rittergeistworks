@@ -22,27 +22,21 @@ const innerOrbit = [
   },
   {
     name: 'Vite',
-    angle: 72,
+    angle: 90,
     color: 'text-[#A855F7]',
     Icon: SiVite,
   },
   {
     name: 'Tailwind CSS',
-    angle: 144,
+    angle: 180,
     color: 'text-[#38BDF8]',
     Icon: SiTailwindcss,
   },
   {
     name: 'Figma',
-    angle: 216,
+    angle: 270,
     color: 'text-[#F24E1E]',
     Icon: SiFigma,
-  },
-  {
-    name: 'Supabase',
-    angle: 288,
-    color: 'text-[#3ECF8E]',
-    Icon: SiSupabase,
   },
 ]
 
@@ -55,39 +49,45 @@ const outerOrbit = [
   },
   {
     name: 'CSS3',
-    angle: 51.4,
+    angle: 45,
     color: 'text-[#1572B6]',
     Icon: SiCss,
   },
   {
     name: 'JavaScript',
-    angle: 102.8,
+    angle: 90,
     color: 'text-[#F7DF1E]',
     Icon: SiJavascript,
   },
   {
     name: 'Bootstrap',
-    angle: 154.3,
+    angle: 135,
     color: 'text-[#7952B3]',
     Icon: SiBootstrap,
   },
   {
     name: 'Laravel',
-    angle: 205.7,
+    angle: 180,
     color: 'text-[#FF2D20]',
     Icon: SiLaravel,
   },
   {
     name: 'CodeIgniter',
-    angle: 257.1,
+    angle: 225,
     color: 'text-[#EF4223]',
     Icon: SiCodeigniter,
   },
   {
     name: 'Flutter',
-    angle: 308.6,
+    angle: 270,
     color: 'text-[#42A5F5]',
     Icon: SiFlutter,
+  },
+  {
+    name: 'Supabase',
+    angle: 315,
+    color: 'text-[#3ECF8E]',
+    Icon: SiSupabase,
   },
 ]
 
@@ -101,8 +101,8 @@ function OrbitItem({ item, radiusVar, orbitClass }) {
         '--orbit-radius': `var(${radiusVar})`,
       }}
     >
-      <div className="group relative flex h-14 w-14 items-center justify-center rounded-2xl border border-crimson-900/15 bg-[#141416] shadow-md transition-transform duration-300 hover:scale-125 md:h-16 md:w-16">
-        <Icon className={`h-7 w-7 md:h-8 md:w-8 ${item.color}`} />
+      <div className="group relative flex h-11 w-11 items-center justify-center rounded-2xl border border-crimson-900/15 bg-[#141416] shadow-md transition-transform duration-300 hover:scale-125 md:h-14 md:w-14">
+        <Icon className={`h-5 w-5 md:h-7 md:w-7 ${item.color}`} />
         <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#141416] px-2 py-0.5 text-[11px] font-medium text-[#eeeeee] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100">
           {item.name}
         </span>
@@ -142,7 +142,7 @@ export default function Hero() {
 
         {/* Right: Orbital Stage */}
         <div className="flex items-center justify-center lg:col-span-6">
-          <div className="orbit-stage relative flex h-[340px] w-[340px] items-center justify-center md:h-[480px] md:w-[480px]">
+          <div className="orbit-stage relative flex h-[350px] w-[350px] items-center justify-center md:h-[536px] md:w-[536px]">
             {/* Soft #CB2957 ambient center glow */}
             <div
               aria-hidden="true"

@@ -121,14 +121,14 @@ html::-webkit-scrollbar {
 }
 
 .orbit-stage {
-  --r-inner: 92px;
-  --r-outer: 156px;
+  --r-inner: 88px;
+  --r-outer: 148px;
 }
 
 @media (min-width: 768px) {
   .orbit-stage {
-    --r-inner: 132px;
-    --r-outer: 222px;
+    --r-inner: 135px;
+    --r-outer: 235px;
   }
 }
 
