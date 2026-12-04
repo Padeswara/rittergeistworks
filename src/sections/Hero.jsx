@@ -1,9 +1,14 @@
 import {
   SiBootstrap,
+  SiCodeigniter,
   SiCss,
+  SiFigma,
+  SiFlutter,
   SiHtml5,
   SiJavascript,
+  SiLaravel,
   SiReact,
+  SiSupabase,
   SiTailwindcss,
   SiVite,
 } from 'react-icons/si'
@@ -17,15 +22,27 @@ const innerOrbit = [
   },
   {
     name: 'Vite',
-    angle: 120,
+    angle: 72,
     color: 'text-[#A855F7]',
     Icon: SiVite,
   },
   {
     name: 'Tailwind CSS',
-    angle: 240,
+    angle: 144,
     color: 'text-[#38BDF8]',
     Icon: SiTailwindcss,
+  },
+  {
+    name: 'Figma',
+    angle: 216,
+    color: 'text-[#F24E1E]',
+    Icon: SiFigma,
+  },
+  {
+    name: 'Supabase',
+    angle: 288,
+    color: 'text-[#3ECF8E]',
+    Icon: SiSupabase,
   },
 ]
 
@@ -38,21 +55,39 @@ const outerOrbit = [
   },
   {
     name: 'CSS3',
-    angle: 90,
+    angle: 51.4,
     color: 'text-[#1572B6]',
     Icon: SiCss,
   },
   {
     name: 'JavaScript',
-    angle: 180,
+    angle: 102.8,
     color: 'text-[#F7DF1E]',
     Icon: SiJavascript,
   },
   {
     name: 'Bootstrap',
-    angle: 270,
+    angle: 154.3,
     color: 'text-[#7952B3]',
     Icon: SiBootstrap,
+  },
+  {
+    name: 'Laravel',
+    angle: 205.7,
+    color: 'text-[#FF2D20]',
+    Icon: SiLaravel,
+  },
+  {
+    name: 'CodeIgniter',
+    angle: 257.1,
+    color: 'text-[#EF4223]',
+    Icon: SiCodeigniter,
+  },
+  {
+    name: 'Flutter',
+    angle: 308.6,
+    color: 'text-[#42A5F5]',
+    Icon: SiFlutter,
   },
 ]
 
