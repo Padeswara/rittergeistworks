@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu'
-import { SiGithub } from 'react-icons/si'
 import { Link } from 'react-router-dom'
 
 const navLinks = [
@@ -56,7 +55,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Right: Theme Toggle, GitHub, Contact Button */}
+        {/* Right: Theme Toggle, Contact Button */}
         <div className="hidden items-center gap-3 md:flex">
           <button
             type="button"
@@ -70,16 +69,6 @@ export default function Navbar() {
               <LuMoon className="h-5 w-5" />
             )}
           </button>
-
-          <a
-            href="https://github.com/Padeswara"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="rounded-md p-2 text-crimson-900/75 transition-colors hover:bg-silver-200 hover:text-crimson-900"
-          >
-            <SiGithub className="h-5 w-5" />
-          </a>
 
           <Link
             to="/#contact"
@@ -165,7 +154,7 @@ export default function Navbar() {
             </ul>
 
             <div
-              className={`flex items-center justify-between border-t border-crimson-900/20 pt-3 transition-all duration-300 ease-out ${
+              className={`flex items-center justify-end border-t border-crimson-900/20 pt-3 transition-all duration-300 ease-out ${
                 menuOpen
                   ? 'translate-y-0 opacity-100'
                   : '-translate-y-2 opacity-0'
@@ -176,21 +165,10 @@ export default function Navbar() {
                   : '0ms',
               }}
             >
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://github.com/Padeswara"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                  className="rounded-lg border border-crimson-900/25 bg-graphite-900/60 p-2 text-crimson-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
-                >
-                  <SiGithub className="h-5 w-5" />
-                </a>
-              </div>
               <Link
                 to="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg bg-crimson-900 px-4 py-2 text-sm font-semibold text-graphite-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
+                className="w-full rounded-lg bg-crimson-900 px-4 py-2 text-center text-sm font-semibold text-graphite-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
               >
                 Contact
               </Link>
