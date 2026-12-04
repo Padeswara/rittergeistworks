@@ -37,30 +37,6 @@ html::-webkit-scrollbar {
   display: none;
 }
 
-@property --orbit-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes orbit-cw {
-  from {
-    --orbit-angle: 0deg;
-  }
-  to {
-    --orbit-angle: 360deg;
-  }
-}
-
-@keyframes orbit-ccw {
-  from {
-    --orbit-angle: 0deg;
-  }
-  to {
-    --orbit-angle: -360deg;
-  }
-}
-
 @keyframes fadeSlideUp {
   from {
     opacity: 0;
@@ -118,26 +94,6 @@ html::-webkit-scrollbar {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-}
-
-.orbit-stage {
-  --r-inner: 88px;
-  --r-outer: 148px;
-}
-
-@media (min-width: 768px) {
-  .orbit-stage {
-    --r-inner: 135px;
-    --r-outer: 235px;
-  }
-}
-
-.orbit-item {
-  --total-angle: calc(var(--start-angle, 0deg) + var(--orbit-angle));
-  transform: translate(-50%, -50%) rotate(var(--total-angle))
-    translateX(var(--orbit-radius)) rotate(calc(var(--total-angle) * -1));
-  will-change: transform;
-  contain: layout style;
 }
 
 section {
@@ -207,14 +163,6 @@ section {
 .group:hover .anime-slash-sweep::after,
 .anime-slash-sweep:hover::after {
   left: 135%;
-}
-
-.animate-orbit-inner {
-  animation: orbit-ccw 18s linear infinite;
-}
-
-.animate-orbit-outer {
-  animation: orbit-cw 28s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
