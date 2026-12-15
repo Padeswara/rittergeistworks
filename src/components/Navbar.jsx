@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { LuMenu, LuMoon, LuSun, LuX } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 
@@ -16,11 +17,64 @@ export default function Navbar() {
       : false,
   )
 
-  const toggleTheme = () => {
+  const toggleTheme = (e) => {
     const next = !isDark
-    document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('theme', next ? 'dark' : 'light')
-    setIsDark(next)
+    const applyTheme = () => {
+      document.documentElement.classList.toggle('dark', next)
+      localStorage.setItem('theme', next ? 'dark' : 'light')
+      flushSync(() => {
+        setIsDark(next)
+      })
+    }
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    if (reducedMotion) {
+      applyTheme()
+      return
+    }
+
+    if (typeof document.startViewTransition === 'function') {
+      const btnRect = e?.currentTarget?.getBoundingClientRect?.()
+      const x = btnRect
+        ? btnRect.left + btnRect.width / 2
+        : window.innerWidth - 48
+      const y = btnRect ? btnRect.top + btnRect.height / 2 : 36
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      )
+
+      const transition = document.startViewTransition(() => {
+        applyTheme()
+      })
+
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 540,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        )
+      })
+      return
+    }
+
+    // Fallback smooth crossfade for older browsers without View Transitions API
+    document.documentElement.classList.add('theme-transition')
+    applyTheme()
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('theme-transition')
+    }, 400)
   }
 
   return (
@@ -61,18 +115,27 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
-            className="cursor-pointer rounded-md p-2 text-crimson-900/75 transition-colors hover:bg-silver-200 hover:text-crimson-900"
+            className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md p-2 text-crimson-900/75 transition-colors hover:bg-silver-200 hover:text-crimson-900"
           >
-            {isDark ? (
-              <LuSun className="h-5 w-5" />
-            ) : (
-              <LuMoon className="h-5 w-5" />
-            )}
+            <LuSun
+              className={`absolute h-5 w-5 transition-all duration-300 ease-out ${
+                isDark
+                  ? 'rotate-0 scale-100 opacity-100'
+                  : '-rotate-90 scale-50 opacity-0'
+              }`}
+            />
+            <LuMoon
+              className={`absolute h-5 w-5 transition-all duration-300 ease-out ${
+                isDark
+                  ? 'rotate-90 scale-50 opacity-0'
+                  : 'rotate-0 scale-100 opacity-100'
+              }`}
+            />
           </button>
 
           <Link
             to="/#contact"
-            className="btn-anime rounded-lg border border-crimson-900 bg-crimson-900 px-4 py-2 text-sm font-semibold text-graphite-900 hover:border-crimson-500 hover:bg-crimson-500 hover:text-[#eeeeee]"
+            className="btn-anime rounded-lg border border-crimson-900 bg-crimson-900 px-4 py-2 text-sm font-semibold text-graphite-900 hover:border-crimson-500 hover:text-[#eeeeee]"
           >
             Contact
           </Link>
@@ -84,13 +147,22 @@ export default function Navbar() {
             type="button"
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg p-2 text-crimson-900 transition-colors hover:bg-silver-200"
+            className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg p-2 text-crimson-900 transition-colors hover:bg-silver-200"
           >
-            {isDark ? (
-              <LuSun className="h-5 w-5" />
-            ) : (
-              <LuMoon className="h-5 w-5" />
-            )}
+            <LuSun
+              className={`absolute h-5 w-5 transition-all duration-300 ease-out ${
+                isDark
+                  ? 'rotate-0 scale-100 opacity-100'
+                  : '-rotate-90 scale-50 opacity-0'
+              }`}
+            />
+            <LuMoon
+              className={`absolute h-5 w-5 transition-all duration-300 ease-out ${
+                isDark
+                  ? 'rotate-90 scale-50 opacity-0'
+                  : 'rotate-0 scale-100 opacity-100'
+              }`}
+            />
           </button>
 
           <button
@@ -119,16 +191,16 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile dropdown with smooth accordion & staggered item animation */}
+      {/* Mobile dropdown overlay (absolute so opening/closing never shifts section Y offsets) */}
       <div
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
+        className={`absolute top-full right-0 left-0 grid bg-graphite-900/95 shadow-lg backdrop-blur-md transition-[grid-template-rows,opacity] duration-300 ease-out md:hidden ${
           menuOpen
-            ? 'grid-rows-[1fr] border-t border-crimson-900/20 opacity-100'
-            : 'pointer-events-none grid-rows-[0fr] border-t border-transparent opacity-0'
+            ? 'grid-rows-[1fr] border-y border-crimson-900/20 opacity-100'
+            : 'pointer-events-none grid-rows-[0fr] border-y border-transparent opacity-0'
         }`}
       >
         <div className="overflow-hidden">
-          <div className="space-y-3 bg-silver-200/70 px-6 py-4">
+          <div className="space-y-3 bg-silver-200/75 px-6 py-4">
             <ul className="space-y-1">
               {navLinks.map((link, idx) => (
                 <li
@@ -168,7 +240,7 @@ export default function Navbar() {
               <Link
                 to="/#contact"
                 onClick={() => setMenuOpen(false)}
-                className="w-full rounded-lg bg-crimson-900 px-4 py-2 text-center text-sm font-semibold text-graphite-900 transition-colors hover:bg-crimson-500 hover:text-[#eeeeee]"
+                className="btn-anime w-full rounded-lg bg-crimson-900 px-4 py-2 text-center text-sm font-semibold text-graphite-900 hover:text-[#eeeeee]"
               >
                 Contact
               </Link>

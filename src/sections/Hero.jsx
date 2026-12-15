@@ -64,28 +64,6 @@ const FLAT_ITEMS = ORBIT_RINGS.flatMap((ring, ringIdx) =>
   })),
 )
 
-function rotate3D(x, y, z, rx, ry, rz) {
-  // Rotate around X
-  const cosX = Math.cos(rx)
-  const sinX = Math.sin(rx)
-  const y1 = y * cosX - z * sinX
-  const z1 = y * sinX + z * cosX
-
-  // Rotate around Y
-  const cosY = Math.cos(ry)
-  const sinY = Math.sin(ry)
-  const x2 = x * cosY + z1 * sinY
-  const z2 = -x * sinY + z1 * cosY
-
-  // Rotate around Z
-  const cosZ = Math.cos(rz)
-  const sinZ = Math.sin(rz)
-  const x3 = x2 * cosZ - y1 * sinZ
-  const y3 = x2 * sinZ + y1 * cosZ
-
-  return { x: x3, y: y3, z: z2 }
-}
-
 export default function Hero() {
   const stageRef = useRef(null)
   const backCanvasRef = useRef(null)
@@ -136,7 +114,13 @@ export default function Hero() {
     let dragLastX = 0
     let dragLastY = 0
 
-    const SEGMENTS = 72
+    const SEGMENTS = 48
+    const RING_TRIG = ORBIT_RINGS.map((ring) => ({
+      cosX: Math.cos(ring.tiltX),
+      sinX: Math.sin(ring.tiltX),
+      cosY: Math.cos(ring.tiltY),
+      sinY: Math.sin(ring.tiltY),
+    }))
 
     const renderFrame = (now) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000)
@@ -159,53 +143,77 @@ export default function Hero() {
       const isDark = document.documentElement.classList.contains('dark')
       const baseRingRgb = isDark ? '238, 238, 238' : '0, 0, 0'
 
+      // Precompute shared camera & precession trig once per frame
+      const cosPrec = Math.cos(precession * 0.5)
+      const sinPrec = Math.sin(precession * 0.5)
+      const cosCamX = Math.cos(camX)
+      const sinCamX = Math.sin(camX)
+      const cosCamY = Math.cos(camY)
+      const sinCamY = Math.sin(camY)
+
       backCtx.clearRect(0, 0, size, size)
       frontCtx.clearRect(0, 0, size, size)
 
-      // Project a point on ring `r` at angle `theta`
+      // Project a point on ring `r` at angle `theta` using precomputed trig
       const projectRingPoint = (rIdx, theta) => {
         const ring = ORBIT_RINGS[rIdx]
+        const trig = RING_TRIG[rIdx]
         const radius = maxR * ring.radiusRatio
         const lx = Math.cos(theta) * radius
         const ly = Math.sin(theta) * radius
-        // Ring local tilt + slow precession
-        const p1 = rotate3D(lx, ly, 0, ring.tiltX, ring.tiltY, precession * 0.5)
-        // Interactive camera tilt
-        const p2 = rotate3D(p1.x, p1.y, p1.z, camX, camY, 0)
-        const persp = fov / (fov - p2.z)
+
+        // Ring local tilt (X, Y) + precession (Z)
+        const y1 = ly * trig.cosX
+        const z1 = ly * trig.sinX
+        const x2 = lx * trig.cosY + z1 * trig.sinY
+        const z2 = -lx * trig.sinY + z1 * trig.cosY
+        const x3 = x2 * cosPrec - y1 * sinPrec
+        const y3 = x2 * sinPrec + y1 * cosPrec
+
+        // Interactive camera tilt (X, Y)
+        const cy1 = y3 * cosCamX - z2 * sinCamX
+        const cz1 = y3 * sinCamX + z2 * cosCamX
+        const cx2 = x3 * cosCamY + cz1 * sinCamY
+        const cz2 = -x3 * sinCamY + cz1 * cosCamY
+
+        const persp = fov / (fov - cz2)
         return {
-          sx: half + p2.x * persp,
-          sy: half + p2.y * persp,
-          z: p2.z,
+          sx: half + cx2 * persp,
+          sy: half + cy1 * persp,
+          z: cz2,
           persp,
         }
       }
 
-      // 1. Draw 3D elliptical rings split across back (z < 0) and front (z >= 0) canvases
+      // 1. Batched 3D elliptical rings: only 6 stroke calls per frame (vs 216)
       for (let r = 0; r < ORBIT_RINGS.length; r += 1) {
         const ring = ORBIT_RINGS[r]
         let prev = projectRingPoint(r, 0)
+
+        backCtx.beginPath()
+        frontCtx.beginPath()
 
         for (let s = 1; s <= SEGMENTS; s += 1) {
           const theta = (s / SEGMENTS) * Math.PI * 2
           const curr = projectRingPoint(r, theta)
           const midZ = (prev.z + curr.z) * 0.5
-          const depthNorm = Math.min(1, Math.max(0, (midZ + maxR) / (maxR * 2)))
           const ctx = midZ >= 0 ? frontCtx : backCtx
-
-          ctx.beginPath()
           ctx.moveTo(prev.sx, prev.sy)
           ctx.lineTo(curr.sx, curr.sy)
-          ctx.lineWidth = 0.9 + depthNorm * 0.9
-          if (ring.accent) {
-            ctx.strokeStyle = `rgba(203, 41, 87, ${(0.14 + depthNorm * 0.42).toFixed(3)})`
-          } else {
-            ctx.strokeStyle = `rgba(${baseRingRgb}, ${(0.08 + depthNorm * 0.24).toFixed(3)})`
-          }
-          ctx.stroke()
-
           prev = curr
         }
+
+        backCtx.lineWidth = 1.05
+        frontCtx.lineWidth = 1.55
+        if (ring.accent) {
+          backCtx.strokeStyle = 'rgba(203, 41, 87, 0.22)'
+          frontCtx.strokeStyle = 'rgba(203, 41, 87, 0.50)'
+        } else {
+          backCtx.strokeStyle = `rgba(${baseRingRgb}, 0.12)`
+          frontCtx.strokeStyle = `rgba(${baseRingRgb}, 0.28)`
+        }
+        backCtx.stroke()
+        frontCtx.stroke()
       }
 
       // 2. Position each 3D icon with perspective scale, depth opacity, and z-index occlusion
@@ -232,7 +240,7 @@ export default function Hero() {
         el.style.zIndex = String(zIdx)
       }
 
-      if (inView) {
+      if (inView && !document.hidden) {
         rafId = requestAnimationFrame(renderFrame)
       } else {
         rafId = null
@@ -240,6 +248,7 @@ export default function Hero() {
     }
 
     const onPointerMove = (e) => {
+      if (!inView && !isDragging) return
       const rect = stage.getBoundingClientRect()
       if (isDragging) {
         const dx = e.clientX - dragLastX
@@ -290,10 +299,18 @@ export default function Hero() {
     const ro = new ResizeObserver(resize)
     ro.observe(stage)
 
+    const onVisibilityChange = () => {
+      if (!document.hidden && inView && rafId === null) {
+        lastTime = performance.now()
+        rafId = requestAnimationFrame(renderFrame)
+      }
+    }
+
     stage.addEventListener('pointerdown', onPointerDown, { passive: true })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('pointerup', onPointerUp, { passive: true })
     stage.addEventListener('pointerleave', onPointerLeave, { passive: true })
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     rafId = requestAnimationFrame(renderFrame)
 
@@ -304,6 +321,7 @@ export default function Hero() {
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerup', onPointerUp)
       stage.removeEventListener('pointerleave', onPointerLeave)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       if (rafId !== null) cancelAnimationFrame(rafId)
     }
   }, [])
@@ -393,9 +411,9 @@ export default function Hero() {
                   }}
                   className="group absolute top-0 left-0 will-change-[transform,opacity]"
                 >
-                  <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-crimson-900/20 bg-[#141416] shadow-[0_8px_20px_-6px_rgba(0,0,0,0.55)] transition-colors duration-200 group-hover:border-crimson-500 md:h-13 md:w-13">
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-white/12 bg-[var(--card-bg)] shadow-[0_8px_20px_-6px_rgba(0,0,0,0.35)] transition-colors duration-200 group-hover:border-crimson-500 md:h-13 md:w-13">
                     <Icon className={`h-5 w-5 md:h-6 md:w-6 ${item.color}`} />
-                    <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500/40 bg-[#141416] px-2 py-0.5 text-[11px] font-medium text-[#eeeeee] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-crimson-500/40 bg-[var(--card-bg)] px-2 py-0.5 text-[11px] font-medium text-[#eeeeee] opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100">
                       {item.name}
                     </span>
                   </div>

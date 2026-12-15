@@ -57,7 +57,7 @@ export default function Education() {
             delay={idx * 70}
             className="h-full"
           >
-            <div className="group anime-slash-sweep relative flex h-full flex-col overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-crimson-500/70">
+            <div className="surface-card group anime-slash-sweep relative flex h-full flex-col overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-crimson-500/70">
               {/* Corner Brackets on Hover */}
               <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />
               <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-transparent transition-all duration-300 group-hover:border-crimson-500" />

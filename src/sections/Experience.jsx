@@ -60,7 +60,7 @@ const experiences = [
 
 function MobileExperienceCard({ item }) {
   return (
-    <div className="anime-slash-sweep relative overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6">
+    <div className="surface-card anime-slash-sweep relative overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -331,7 +331,7 @@ export default function Experience() {
 
             {/* Right Contributions Card */}
             <div className="lg:col-span-7">
-              <div className="group anime-slash-sweep relative rounded-none border border-crimson-900/20 bg-silver-200 shadow-[5px_5px_0_#cb2957] transition-colors duration-200 hover:border-crimson-500/70">
+              <div className="surface-card group anime-slash-sweep relative rounded-none border border-crimson-900/20 bg-silver-200 shadow-[5px_5px_0_#cb2957] transition-colors duration-200 hover:border-crimson-500/70">
                 {/* Corner Brackets (always visible) */}
                 <span className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />
                 <span className="pointer-events-none absolute top-2.5 right-2.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-crimson-500/75 transition-colors duration-300 group-hover:border-crimson-500" />

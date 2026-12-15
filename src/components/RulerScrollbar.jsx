@@ -27,12 +27,25 @@ export default function RulerScrollbar() {
   const isDraggingRef = useRef(false)
   const hideTimerRef = useRef(null)
   const rafRef = useRef(null)
+  const metricsRef = useRef({ navHeight: 73, contentMax: 0 })
 
   const [trackHeight, setTrackHeight] = useState(0)
   const [maxScroll, setMaxScroll] = useState(0)
   const [isVisible, setIsVisible] = useState(false)
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : false,
+  )
 
-  // Direct DOM update: ZERO React re-render during scroll
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const onChange = () => setIsDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  // Direct DOM update: read-before-write to avoid forced layout thrashing
   const updateIndicatorDOM = useCallback(() => {
     if (
       !asideRef.current ||
@@ -43,15 +56,26 @@ export default function RulerScrollbar() {
       return
     }
 
-    const { navHeight, footerVisible, contentMax } = getContentMetrics()
-    asideRef.current.style.top = `${navHeight}px`
-    asideRef.current.style.bottom = `${footerVisible}px`
+    const { navHeight, contentMax } = metricsRef.current
+    const footer = document.querySelector('footer')
+    const footerTop = footer
+      ? footer.getBoundingClientRect().top
+      : window.innerHeight
+    const footerVisible = Math.max(0, window.innerHeight - footerTop)
 
     const currentScroll = Math.min(window.scrollY, contentMax)
-    const usable = Math.max(1, trackRef.current.clientHeight - PAD_Y * 2)
-    const progress = contentMax > 0 ? Math.min(1, Math.max(0, currentScroll / contentMax)) : 0
+    const computedTrackH = Math.max(
+      1,
+      window.innerHeight - navHeight - footerVisible,
+    )
+    const usable = Math.max(1, computedTrackH - PAD_Y * 2)
+    const progress =
+      contentMax > 0 ? Math.min(1, Math.max(0, currentScroll / contentMax)) : 0
     const indicatorTop = PAD_Y + progress * usable
 
+    // Batch all DOM writes after reads
+    asideRef.current.style.top = `${navHeight}px`
+    asideRef.current.style.bottom = `${footerVisible}px`
     indicatorRef.current.style.transform = `translate3d(0, ${indicatorTop}px, 0)`
     badgeTextRef.current.textContent = `${Math.round(currentScroll)}px`
   }, [])
@@ -66,7 +90,8 @@ export default function RulerScrollbar() {
   }, [])
 
   const updateMetrics = useCallback(() => {
-    const { contentMax } = getContentMetrics()
+    const { navHeight, contentMax } = getContentMetrics()
+    metricsRef.current = { navHeight, contentMax }
     setMaxScroll(contentMax)
     updateIndicatorDOM()
     if (trackRef.current) {
@@ -75,6 +100,8 @@ export default function RulerScrollbar() {
   }, [updateIndicatorDOM])
 
   useEffect(() => {
+    if (!isDesktop) return undefined
+
     const initRaf = requestAnimationFrame(updateMetrics)
 
     const onScroll = () => {
@@ -86,7 +113,7 @@ export default function RulerScrollbar() {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', updateMetrics)
+    window.addEventListener('resize', updateMetrics, { passive: true })
 
     const observer = new ResizeObserver(updateMetrics)
     const mainEl = document.querySelector('main')
@@ -100,7 +127,7 @@ export default function RulerScrollbar() {
       if (hideTimerRef.current) clearTimeout(hideTimerRef.current)
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
     }
-  }, [updateMetrics, scheduleHide, updateIndicatorDOM])
+  }, [isDesktop, updateMetrics, scheduleHide, updateIndicatorDOM])
 
   const scrollToClientY = useCallback(
     (clientY, immediate = false) => {
@@ -154,6 +181,8 @@ export default function RulerScrollbar() {
     }
     return list
   }, [usableHeight])
+
+  if (!isDesktop) return null
 
   return (
     <aside

@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { AnimeReveal, SectionTag } from '../components/ui/AnimeReveal'
+import { projects } from '../data/projects'
 
 const stats = [
   { value: '15+', label: 'Public Repos' },
   { value: '3+', label: 'Years Building' },
-  { value: '7', label: 'Featured Projects' },
+  { value: String(projects.length), label: 'Featured Projects' },
 ]
 
 export default function About() {
@@ -18,7 +19,7 @@ export default function About() {
       <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left: Profile Card with GitHub Avatar */}
         <AnimeReveal className="lg:col-span-5">
-          <div className="group anime-slash-sweep relative aspect-[4/5] w-full overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 transition-colors duration-200 hover:border-crimson-500/70">
+          <div className="surface-card group anime-slash-sweep relative aspect-[4/5] w-full overflow-hidden rounded-none border border-crimson-900/15 bg-silver-200 transition-colors duration-200 hover:border-crimson-500/70">
             {/* Corner Brackets on Hover */}
             <span className="pointer-events-none absolute top-3 left-3 z-10 h-3 w-3 border-t-2 border-l-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
             <span className="pointer-events-none absolute top-3 right-3 z-10 h-3 w-3 border-t-2 border-r-2 border-crimson-900/40 transition-all duration-300 group-hover:border-crimson-500" />
@@ -83,7 +84,7 @@ export default function About() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-none border border-crimson-900/15 bg-silver-200 p-4"
+                className="surface-card rounded-none border border-crimson-900/15 bg-silver-200 p-4"
               >
                 <p className="font-logo text-2xl font-extrabold text-crimson-900 md:text-3xl">
                   {stat.value}

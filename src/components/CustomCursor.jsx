@@ -49,7 +49,7 @@ export default function CustomCursor() {
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`
-        dotRef.current.style.opacity = visible ? '1' : '0'
+        dotRef.current.style.opacity = visible && !isHovering && !isText ? '1' : '0'
       }
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`
@@ -133,22 +133,22 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Outer ring: inverts text with mix-blend-difference when over text, turns into #CB2957 reticle on clickable items */}
+      {/* Outer ring: inverts text with mix-blend-difference when over text, turns into #CB2957 square reticle on clickable items */}
       <div
         ref={ringRef}
         aria-hidden="true"
         data-mode="default"
         data-pressed="false"
-        className="pointer-events-none fixed top-0 left-0 z-[70] h-7 w-7 rounded-full border border-crimson-900/60 opacity-0 transition-[width,height,border-color,border-radius,background-color] duration-200 ease-out will-change-transform data-[mode=text]:h-11 data-[mode=text]:w-11 data-[mode=text]:border-0 data-[mode=text]:bg-white data-[mode=text]:mix-blend-difference data-[mode=clickable]:h-10 data-[mode=clickable]:w-10 data-[mode=clickable]:rounded-none data-[mode=clickable]:border-2 data-[mode=clickable]:border-crimson-500 data-[mode=clickable]:bg-crimson-500/12 data-[pressed=true]:h-6 data-[pressed=true]:w-6"
+        className="pointer-events-none fixed top-0 left-0 z-[70] h-7 w-7 rounded-full border border-crimson-900/60 bg-transparent opacity-0 transition-[width,height,border-color,border-radius,background-color] duration-200 ease-out will-change-transform data-[mode=text]:h-11 data-[mode=text]:w-11 data-[mode=text]:border-0 data-[mode=text]:bg-white data-[mode=text]:mix-blend-difference data-[mode=clickable]:h-10 data-[mode=clickable]:w-10 data-[mode=clickable]:rounded-none data-[mode=clickable]:border-2 data-[mode=clickable]:border-crimson-500 data-[mode=clickable]:bg-transparent data-[pressed=true]:h-6 data-[pressed=true]:w-6"
       />
 
-      {/* Inner core dot */}
+      {/* Inner core dot: hidden when hovering clickable items or text */}
       <div
         ref={dotRef}
         aria-hidden="true"
         data-mode="default"
         data-pressed="false"
-        className="pointer-events-none fixed top-0 left-0 z-[70] h-2 w-2 rounded-full bg-crimson-900 opacity-0 transition-[width,height,background-color,opacity] duration-150 ease-out will-change-transform data-[mode=text]:h-0 data-[mode=text]:w-0 data-[mode=clickable]:h-2.5 data-[mode=clickable]:w-2.5 data-[mode=clickable]:bg-crimson-500 data-[pressed=true]:h-1.5 data-[pressed=true]:w-1.5"
+        className="pointer-events-none fixed top-0 left-0 z-[70] h-2 w-2 rounded-full bg-crimson-900 opacity-0 transition-[width,height,background-color,opacity] duration-150 ease-out will-change-transform data-[mode=text]:h-0 data-[mode=text]:w-0 data-[mode=clickable]:h-0 data-[mode=clickable]:w-0 data-[pressed=true]:h-1.5 data-[pressed=true]:w-1.5"
       />
     </>
   )

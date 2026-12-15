@@ -2,39 +2,93 @@
 
 @theme {
   --color-graphite-900: #eeeeee;
-  --color-crimson-900: #000000;
+  --color-crimson-900: #18191d;
   --color-crimson-600: #dddddd;
   --color-crimson-500: #cb2957;
-  --color-silver-200: #dddddd;
+  --color-silver-200: #e2e2e5;
   --color-silver-100: #cb2957;
   --font-sans: "Poppins", sans-serif;
   --font-logo: "Syne", sans-serif;
 }
 
 :root {
-  --shadow-ink: #000000;
+  --shadow-ink: #1f2024;
+  --card-bg: #32343b;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 69px;
   scrollbar-width: none;
   -ms-overflow-style: none;
   background-color: #eeeeee;
-  color: #000000;
+  color: #18191d;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 73px;
+  }
 }
 
 html.dark {
-  --color-graphite-900: #000000;
+  --color-graphite-900: #0e0f12;
   --color-crimson-900: #eeeeee;
-  --color-crimson-600: #222226;
-  --color-silver-200: #141416;
+  --color-crimson-600: #23252b;
+  --color-silver-200: #18191e;
   --shadow-ink: #dddddd;
-  background-color: #000000;
+  --card-bg: #18191e;
+  background-color: #0e0f12;
+  color: #eeeeee;
+}
+
+/* Soft dark graphite card surface in Light Mode, subtle charcoal in Dark Mode */
+.surface-card {
+  --color-graphite-900: #23252b;
+  --color-crimson-900: #f2f2f4;
+  --color-crimson-600: #3d4048;
+  --color-crimson-500: #e04872;
+  --color-silver-200: #32343b;
+  background-color: #32343b;
+  color: #f2f2f4;
+}
+
+html.dark .surface-card {
+  --color-graphite-900: #0e0f12;
+  --color-crimson-900: #eeeeee;
+  --color-crimson-600: #23252b;
+  --color-crimson-500: #df436e;
+  --color-silver-200: #18191e;
+  background-color: #18191e;
   color: #eeeeee;
 }
 
 html::-webkit-scrollbar {
   display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.38s ease,
+    color 0.38s ease,
+    border-color 0.38s ease !important;
 }
 
 @keyframes fadeSlideUp {
@@ -72,45 +126,126 @@ html::-webkit-scrollbar {
   }
 }
 
-@keyframes welcomeBar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes welcomeLetter {
+@keyframes liquidSpin {
   0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.85);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-2px) scale(1.12);
+    transform: translateX(-50%) rotate(0deg);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateX(-50%) rotate(360deg);
   }
-}
-
-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 500px;
 }
 
 .btn-anime {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.btn-anime:active {
-  transform: scale(0.97);
+.btn-anime::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 120%;
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 40% 46% 42% 48% / 44% 40% 48% 42%;
+  background: var(--liquid-color, #cb2957);
+  transform: translateX(-50%) rotate(0deg);
+  transition: top 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn-anime:hover::before {
+  top: -55%;
+  animation: liquidSpin 4.5s linear infinite;
+}
+
+.btn-anime:active,
+button:active {
+  scale: 0.94;
+}
+
+@keyframes btnClickSpring {
+  0% {
+    scale: 1;
+  }
+  26% {
+    scale: 0.89;
+  }
+  64% {
+    scale: 1.07;
+  }
+  84% {
+    scale: 0.985;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes btnClickRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(203, 41, 87, 0.48);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(203, 41, 87, 0);
+  }
+}
+
+.is-clicked {
+  animation:
+    btnClickSpring 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    btnClickRing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wow liquid + brand-glow hover for social icons */
+.social-liquid {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    color 0.25s ease,
+    border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.social-liquid-wave {
+  position: absolute;
+  left: 50%;
+  top: 120%;
+  width: 240%;
+  aspect-ratio: 1;
+  border-radius: 38% 48% 40% 46% / 44% 38% 48% 42%;
+  background: var(--brand-color, #cb2957);
+  transform: translateX(-50%) rotate(0deg);
+  transition: top 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .social-liquid:hover {
+    transform: translateY(-6px) scale(1.12);
+    border-radius: 18px;
+    border-color: var(--brand-color, #cb2957);
+    color: #ffffff;
+    box-shadow:
+      0 12px 26px -6px var(--brand-glow, rgba(203, 41, 87, 0.55)),
+      0 0 0 3px var(--brand-ring, rgba(203, 41, 87, 0.22));
+  }
+
+  .social-liquid:hover .social-liquid-wave {
+    top: -48%;
+    animation: liquidSpin 3.6s linear infinite;
+  }
 }
 
 /* Sleek custom scrollbar for scrollable cards */

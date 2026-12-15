@@ -200,7 +200,22 @@ export default function AnimeEffects() {
       }
     }
 
+    const onAnimationEnd = (e) => {
+      if (e.animationName === 'btnClickSpring') {
+        e.currentTarget?.classList?.remove('is-clicked')
+      }
+    }
+
     const onClick = (e) => {
+      const btn = e.target?.closest?.('button, .btn-anime, .social-liquid')
+      if (btn) {
+        btn.classList.remove('is-clicked')
+        // Trigger reflow so rapid repeated clicks replay the spring animation
+        void btn.offsetWidth
+        btn.classList.add('is-clicked')
+        btn.addEventListener('animationend', onAnimationEnd, { once: true })
+      }
+
       if (clouds.length > 0) return
 
       let rect = canvas.getBoundingClientRect()
